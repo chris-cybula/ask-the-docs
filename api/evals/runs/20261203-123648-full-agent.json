@@ -1,0 +1,553 @@
+{
+  "mode": "full",
+  "started_at": "20261203-123648",
+  "experiment": {
+    "search": "hybrid",
+    "rerank": true,
+    "index": null,
+    "embed_model": "voyage-4",
+    "answer_model": "claude-haiku-5-5",
+    "agent": true,
+    "label": "agent"
+  },
+  "git_commit": "d688722-dirty",
+  "prompt_version": "answer-v2",
+  "models": {
+    "embedding": "voyage-4",
+    "rerank": "rerank-3",
+    "answer": "claude-haiku-5-5",
+    "judge": "claude-sonnet-5-5"
+  },
+  "judge_version": "judge-v1",
+  "settings": {
+    "rerank_candidates": 20,
+    "rerank_keep": 5,
+    "rerank_threshold": 0.55,
+    "rrf_k": 60,
+    "answer_max_tokens": 1024,
+    "voyage_requests_per_minute": 3
+  },
+  "summary": {
+    "questions": 7,
+    "answerable": 7,
+    "hit_rate_at_5": 1.0,
+    "mrr_at_5": 1.0,
+    "hit_rate_at_20": 1.0,
+    "mrr_at_20": 0.857,
+    "not_covered_refused": null,
+    "answered": 1.0,
+    "cited_expected": 0.717,
+    "judged": 7,
+    "correct": 0.857,
+    "partly": 0.143,
+    "wrong": 0.0,
+    "judge_errors": 0,
+    "cost_usd": 0.005345,
+    "judge_cost_usd": 0.018335,
+    "median_ms": 122205.3,
+    "median_first_token_ms": null
+  },
+  "questions": [
+    {
+      "id": "q27",
+      "type": "api",
+      "question": "What is the name of the connection string Umbraco uses for its database?",
+      "expected": "umbracoDbDSN, under ConnectionStrings in appsettings.json.",
+      "expected_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/configuration/connectionstringssettings",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/configuration/unattendedsettings"
+      ],
+      "top5": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/configuration/connectionstringssettings",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation#additional-options-and-troubleshooting",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation/unattended-install#sql-server-example-in-appsettings.json",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/upgrading-and-migrating/version-specific#breaking-changes",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/configuration/connectionstringssettings#database-timeouts"
+      ],
+      "top20": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/configuration/connectionstringssettings",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation#additional-options-and-troubleshooting",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/configuration/connectionstringssettings#database-timeouts",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/configuration/connectionstringssettings#provider-name",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/configuration/connectionstringssettings",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/configuration/connectionstringssettings#deprecated-connect-timeout-used-as-the-command-timeout",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/configuration/connectionstringssettings#how-the-command-timeout-is-resolved",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/configuration/globalsettings#database-connect-timeout",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation/unattended-install#configure-your-database",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/tutorials/getting-started-with-entity-framework-core#step-3-register-the-dbcontext-class",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/tutorials/getting-started-with-entity-framework-core#using-a-separate-database",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/configuration#using-usersecrets-for-configuration",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/security/key-vault#link-our-key-vault-secret-to-an-azure-web-app",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/security/key-vault#configuration",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation/unattended-install#sql-server-example-in-appsettings.json",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/testing-and-debugging/logging#writing-to-the-log",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation/unattended-install#sqlite-example-in-appsettings.json",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/upgrading-and-migrating/upgrade-details#upgrade-your-project-using-visual-studio",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/database#using-a-notification-handler",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/upgrading-and-migrating/version-specific#breaking-changes"
+      ],
+      "top5_scores": [
+        0.9362520575523376,
+        0.835529625415802,
+        0.8148038983345032,
+        0.7861146330833435,
+        0.7697924971580505
+      ],
+      "rank5": 1,
+      "rank20": 1,
+      "answered": true,
+      "dont_know": null,
+      "cited_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/configuration/connectionstringssettings",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation/unattended-install"
+      ],
+      "cost_usd": 0.00064481,
+      "total_ms": 62899.8,
+      "first_token_ms": null,
+      "answer": "The connection string Umbraco uses for its database is named `umbracoDbDSN` [1]. It sits in the `ConnectionStrings` section at the root of the config, outside the `Umbraco.CMS` section [1]. A matching provider key, `umbracoDbDSN_ProviderName`, sets the ADO.NET provider [1][2].\n\n```json\n{\n  \"ConnectionStrings\": {\n    \"umbracoDbDSN\": \"Data Source=|DataDirectory|/Umbraco.sqlite.db;Foreign Keys=True;Pooling=True\",\n    \"umbracoDbDSN_ProviderName\": \"Microsoft.Data.Sqlite\"\n  }\n}\n```\n\n[1]",
+      "error": null,
+      "verdict": "correct",
+      "judge_reason": "The answer gives the name umbracoDbDSN and places it under ConnectionStrings in the config, matching the expected answer; the extra provider-name detail is correct.",
+      "searches": 1,
+      "agent_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/configuration/connectionstringssettings",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation/unattended-install",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/security/key-vault"
+      ],
+      "judge_cost_usd": 0.003998
+    },
+    {
+      "id": "q31",
+      "type": "concept",
+      "question": "What is the difference between Block List and Block Grid?",
+      "expected": "Both are Block Editors built on Element Types. Block List is a list editor (replacing Nested Content) that returns IEnumerable<BlockListItem>; Block Grid lets editors lay out blocks in a grid and returns BlockGridModel.",
+      "expected_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-grid-editor",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor"
+      ],
+      "top5": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-grid-editor",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/tutorials/creating-custom-views-for-blocklist#assigning-the-view-to-a-block-type"
+      ],
+      "top20": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor#editing-blocks",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor#configure-block-list",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-grid-editor#using-block-grid-with-the-delivery-api",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-grid-editor#configuring-the-block-grid",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor#understanding-the-block-list-json-format",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-grid-editor#area-configuration",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor#configure-block-list",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-grid-editor#editing-blocks",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor#extract-block-list-content-data",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/tutorials/creating-custom-views-for-blocklist#assigning-the-view-to-a-block-type",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-grid-editor#setup-block-types",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/tutorials/creating-custom-views-for-blocklist#configuring-the-block-list-editor",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/tutorials/creating-custom-views-for-blocklist",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-grid-editor#custom-view",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-grid-editor",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor#creating-a-block-list-programmatically",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-grid-editor#build-a-custom-backoffice-view",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-grid-editor#size-options"
+      ],
+      "top5_scores": [
+        0.6731240749359131,
+        0.6217350959777832,
+        0.6068418025970459,
+        0.5946851372718811
+      ],
+      "rank5": 1,
+      "rank20": 1,
+      "answered": true,
+      "dont_know": null,
+      "cited_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-grid-editor",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-grid-editor"
+      ],
+      "cost_usd": 0.00054472,
+      "total_ms": 122205.3,
+      "first_token_ms": null,
+      "answer": "Block List is a list editor, and Block Grid is a layout editor. Both are Block Editors built on predefined Document Types [1].\n\n- **Block List:** A list editing property editor that uses Element Types to define the list item schema [2]. It replaces the obsolete Nested Content editor [2].\n- **Block Grid:** Lets editors lay out their content in the backoffice. The content is made of Blocks that can contain different types of data [4]. Its configuration includes Grid Columns, with 12 as the default [6], and a Layout Stylesheet that can replace the built-in one [6].\n\nThe docs excerpts don't include a full side-by-side comparison of every feature of the two editors.",
+      "error": null,
+      "verdict": "partly",
+      "judge_reason": "The answer matches the main distinction (Block List is a list editor built on Element Types and replaces Nested Content; Block Grid is a layout editor), but it omits the return types IEnumerable<BlockListItem> and BlockGridModel.",
+      "searches": 2,
+      "agent_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/backoffice-extensions/extending-overview/extension-types/property-editor-ui/property-editor-uis",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/tutorials/creating-custom-views-for-blocklist",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-grid-editor",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor"
+      ],
+      "judge_cost_usd": 0.0017812
+    },
+    {
+      "id": "q41",
+      "type": "multi",
+      "question": "How do I stop an announcement from being published when its title is in capitals, and where do I register that code?",
+      "expected": "Handle ContentPublishingNotification, check each announcement's title in PublishedEntities and call notification.CancelOperation(new EventMessage(...)) when it is upper case; register the handler with AddNotificationHandler in Program or in a composer.",
+      "expected_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/contentservice-notifications",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/notification-handler"
+      ],
+      "top5": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/contentservice-notifications#usage"
+      ],
+      "top20": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/configuration/scheduledpublishingsettings",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/contentservice-notifications#usage",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/backoffice-essentials/creating-saving-and-publishing-content#id-2-publish-with-descendants",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/configuration/contentsettings#show-unroutable-content-warnings",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/backoffice-essentials/creating-saving-and-publishing-content#id-1-schedule",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/backoffice-essentials/creating-saving-and-publishing-content#option-3-save-and-publish",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/umbraco-flavored-markdown#filters",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/creating-and-publishing-notifications#sending-notifications",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/tutorials/creating-a-property-editor/integrating-context-with-a-property-editor#enforcing-the-character-limit",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/configuration/contentsettings#show-domain-warnings",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/management/using-services/contentservice#publishing-a-branch",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/packages/good-practice-and-defaults#case-sensitivity",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/backoffice-essentials/creating-saving-and-publishing-content#id-3-unpublish",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/scheduling#notifications",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/tutorials/creating-a-property-editor/integrating-context-with-a-property-editor#add-the-styles",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/templating-and-rendering/querying/ipublishedcontent/collections#filtering-conventions",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/content-types-and-structure/data/defining-content/document-type-localization#creating-localizations",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/configuration/requesthandlersettings",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/management/using-services/contentservice#multilingual-content",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/application-code/backend-and-custom-logic/subscribing-to-notifications#additional-notes"
+      ],
+      "top5_scores": [
+        0.8638392090797424
+      ],
+      "rank5": 1,
+      "rank20": 2,
+      "answered": true,
+      "dont_know": null,
+      "cited_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/contentservice-notifications",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/notification-handler",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/notification-handler",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/content-types-and-structure/composing"
+      ],
+      "cost_usd": 0.00091522,
+      "total_ms": 183364.2,
+      "first_token_ms": null,
+      "answer": "You stop the announcement from being published by handling `ContentPublishingNotification` and calling `CancelOperation` on it. The sample checks each published entity whose content type alias is `announcement`, reads its `title` value, and cancels the operation if the title is all upper case [1]. The notification to use is the \"before\" one, since only that kind can be cancelled [3].\n\n```csharp\nusing Umbraco.Cms.Core.Events;\nusing Umbraco.Cms.Core.Notifications;\n\nnamespace Umbraco.Docs.Samples.Web.Notifications;\n\npublic class DontShout : INotificationHandler<ContentPublishingNotification>\n{\n    public void Handle(ContentPublishingNotification notification)\n    {\n        foreach (var node in notification.PublishedEntities)\n        {\n            if (node.ContentType.Alias.Equals(\"announcement\"))\n            {\n                var newsArticleTitle = node.GetValue<string>(\"title\");\n                if (!string.IsNullOrWhiteSpace(newsArticleTitle) && newsArticleTitle.Equals(newsArticleTitle.ToUpper()))\n                {\n                    notification.CancelOperation(new EventMessage(\"Corporate style guideline infringement\",\n                        \"Don't put the announcement title in upper case, no need to shout!\",\n                        EventMessageType.Error));\n                }\n            }\n        }\n    }\n}\n```\n\nRegister the handler in a composer. Create a class that implements `IComposer` and call `AddNotificationHandler` on the builder [5]:\n\n```csharp\npublic class DontShoutComposer : IComposer\n{\n    public void Compose(IUmbracoBuilder builder)\n    {\n        builder.AddNotificationHandler<ContentPublishingNotification, DontShout>();\n    }\n}\n```\n\nThe composer is the approach the docs give for packages; it's also the approach used in the site examples [5][8]. Registering in `Program.cs` is also possible for handlers, as shown for async handlers [7], but the excerpts don't show that for this synchronous handler.",
+      "error": null,
+      "verdict": "correct",
+      "judge_reason": "The answer covers handling ContentPublishingNotification, checking titles in PublishedEntities, calling CancelOperation with an EventMessage, and registering with AddNotificationHandler in a composer, and it also notes that Program.cs is possible.",
+      "searches": 2,
+      "agent_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/testing-and-debugging/integration-testing",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/management/using-services/relationservice",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/contentservice-notifications",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/notification-handler",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/tutorials/getting-started-with-entity-framework-core",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/content-types-and-structure/composing"
+      ],
+      "judge_cost_usd": 0.0027452
+    },
+    {
+      "id": "q42",
+      "type": "multi",
+      "question": "I install and upgrade Umbraco unattended behind a load balancer. How does the load balancer know when the site is ready?",
+      "expected": "Unattended install and upgrade run without the installer UI (and need a connection string to an empty database for installs); GET /umbraco/api/health/ready returns 503 while the site starts or runs an unattended upgrade and 200 once it runs normally.",
+      "expected_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/configuration/unattendedsettings",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/health-probes"
+      ],
+      "top5": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/health-probes#configuring-health-probes",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/upgrading-and-migrating/upgrade-unattended#unattended-upgrades-in-a-load-balanced-setup",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/health-probes#endpoints",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/health-probes",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/upgrading-and-migrating/find-your-upgrade-path/minor-upgrades-for-umbraco-8#unattended-upgrades-in-a-load-balanced-setup"
+      ],
+      "top20": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/upgrading-and-migrating/upgrade-unattended#unattended-upgrades-in-a-load-balanced-setup",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/health-probes#configuring-health-probes",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/upgrading-and-migrating/find-your-upgrade-path/minor-upgrades-for-umbraco-8#unattended-upgrades-in-a-load-balanced-setup",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/upgrading-and-migrating/upgrade-unattended#http-behavior-during-upgrade",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/load-balancing#unattended-upgrades",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/load-balancing#how-umbraco-load-balancing-works",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/load-balancing#design",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/load-balancing#umbraco-application-url",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/upgrading-and-migrating/upgrade-unattended",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/load-balancing/common-load-balancing-pitfalls",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/upgrading-and-migrating/find-your-upgrade-path/minor-upgrades-for-umbraco-8#run-the-upgrade",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation/unattended-install#initialize-the-unattended-install",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/health-probes#endpoints",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/upgrading-and-migrating/upgrade-details#upgrade-your-project-using-visual-studio",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/upgrading-and-migrating/find-your-upgrade-path/minor-upgrades-for-umbraco-8#run-an-unattended-upgrade",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/health-probes",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation/unattended-install#enable-the-unattended-installs-feature",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/upgrading-and-migrating/upgrade-unattended#boot-order",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/load-balancing#testing",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/configuration/unattendedsettings"
+      ],
+      "top5_scores": [
+        0.8883625864982605,
+        0.8755027651786804,
+        0.8363850116729736,
+        0.8145397305488586,
+        0.7644562721252441
+      ],
+      "rank5": 1,
+      "rank20": 2,
+      "answered": true,
+      "dont_know": null,
+      "cited_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/health-probes",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/upgrading-and-migrating/upgrade-unattended",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/health-probes",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/health-probes"
+      ],
+      "cost_usd": 0.00069252,
+      "total_ms": 121453.6,
+      "first_token_ms": null,
+      "answer": "Umbraco 17 exposes a readiness probe that your load balancer can poll. Use the health check URL `/umbraco/api/health/ready` as the load balancer's health check [1]. The endpoint returns HTTP 200 when the site is running normally and HTTP 503 when it isn't ready, for example during startup or an unattended upgrade [4]. While the site is upgrading it returns 503, so the load balancer stops routing traffic to that node until the upgrade finishes [1].\n\nFor an unattended upgrade across several servers, the docs say to set `Umbraco:CMS:Unattended:UpgradeUnattended` to `true` only on the Main server, boot it, and wait for the upgrade to complete before booting the Read-Only servers [2]. The readiness probe then lets the load balancer detect when each server has finished upgrading and is ready for traffic [2].\n\nThe health probe endpoints are available in Umbraco 17.3 and later [5]. The docs excerpts don't describe the load balancer's own polling interval or thresholds.",
+      "error": null,
+      "verdict": "correct",
+      "judge_reason": "The answer gives the correct endpoint /umbraco/api/health/ready with 503 during startup or unattended upgrade and 200 when running normally; it omits only the minor note about unattended install needing a connection string to an empty database, and its extra details are not contradictory.",
+      "searches": 2,
+      "agent_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/upgrading-and-migrating/find-your-upgrade-path/minor-upgrades-for-umbraco-8",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/upgrading-and-migrating/upgrade-unattended",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/health-check",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/health-probes",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/load-balancing"
+      ],
+      "judge_cost_usd": 0.0021412
+    },
+    {
+      "id": "q43",
+      "type": "multi",
+      "question": "Before going live in Production runtime mode, which URL should I configure and how do I force HTTPS?",
+      "expected": "Production mode requires Umbraco:CMS:WebRouting:UmbracoApplicationUrl set to a valid URL (it is used in emails such as password resets) and Umbraco:CMS:Global:UseHttps enabled; to redirect HTTP to HTTPS, add app.UseHttpsRedirection() before app.UseUmbraco() in Program.cs.",
+      "expected_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/runtime-modes",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/security/ssl-https"
+      ],
+      "top5": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/runtime-modes#production-mode",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/runtime-modes#production-mode",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/security/ssl-https#set-usehttps-configuration-option",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/runtime-modes#customizeextend-runtime-mode-validation",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/health-check/guides/fixedapplicationurl#updating-the-json-configuration"
+      ],
+      "top20": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/runtime-modes#production-mode",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/runtime-modes#production-mode",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/runtime-modes#production-mode",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/runtime-modes#customizeextend-runtime-mode-validation",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/health-check/guides/fixedapplicationurl#updating-the-json-configuration",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/security/ssl-https#set-usehttps-configuration-option",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/configuration/webroutingsettings#application-url-detection",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/health-check/guides/httpsconfiguration",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/load-balancing#umbraco-application-url",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/running-umbraco-in-docker#runtime-mode-validator",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/health-check/guides/httpsconfiguration#updating-the-json-configuration",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/runtime-modes#configuring-the-runtime-mode",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup#secure-sockets-layer-ssl-and-https",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/application-code/backend-and-custom-logic/routing/request-pipeline/outbound-pipeline#url-provider-mode",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/health-check/guides/fixedapplicationurl#how-to-fix-this-health-check",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/application-code/backend-and-custom-logic/routing/request-pipeline/outbound-pipeline#how-the-default-url-provider-works",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/upgrading-and-migrating/version-specific#breaking-changes",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/running-umbraco-in-docker#https",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/application-code/backend-and-custom-logic/routing/request-pipeline/outbound-pipeline#example-1",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/runtime-modes#development-mode"
+      ],
+      "top5_scores": [
+        0.852965235710144,
+        0.7732404470443726,
+        0.7023618221282959,
+        0.6957269310951233,
+        0.6347168684005737
+      ],
+      "rank5": 1,
+      "rank20": 1,
+      "answered": true,
+      "dont_know": null,
+      "cited_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/runtime-modes",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/runtime-modes",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/load-balancing",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/security/ssl-https",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/application-code/backend-and-custom-logic/routing/iisrewriterules",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/security/ssl-https",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/upgrading-and-migrating/version-specific"
+      ],
+      "cost_usd": 0.00089322,
+      "total_ms": 124076.4,
+      "first_token_ms": null,
+      "answer": "Set `Umbraco:CMS:WebRouting:UmbracoApplicationUrl` to your production site's primary URL. Umbraco won't start in Production mode unless this is set [2][4]. It is used for links in emails, health checks and backoffice login redirects [1][4]. Use the same value on every server [4].\n\nTo force HTTPS, set `Umbraco:CMS:Global:UseHttps` to `true` [2]. In Umbraco 17 the default is already `true` [10], but the Production example sets it explicitly [1]. This setting makes backoffice cookies secure-only, redirects non-HTTPS backoffice requests to HTTPS, and generates HTTPS links in notification emails [6].\n\nThe recommended way to set both is in `appsettings.Production.json`:\n\n```json\n{\n  \"Umbraco\": {\n    \"CMS\": {\n      \"Runtime\": {\n        \"Mode\": \"Production\"\n      },\n      \"Hosting\": {\n        \"Debug\": false\n      },\n      \"Global\": {\n        \"UseHttps\": true\n      },\n      \"ModelsBuilder\": {\n        \"ModelsMode\": \"Nothing\"\n      },\n      \"WebRouting\": {\n        \"UmbracoApplicationUrl\": \"https://<REPLACE_WITH_YOUR_PRIMARY_DOMAIN>/\"\n      }\n    }\n  }\n}\n```\n[1]\n\nThe docs excerpts also describe other ways to redirect traffic to HTTPS, such as `app.UseHttpsRedirection();` in `Program.cs` before `app.UseUmbraco()` [9], or an IIS URL rewrite rule [7]. They don't say whether these are needed alongside `UseHttps`.",
+      "error": null,
+      "verdict": "correct",
+      "judge_reason": "It gives UmbracoApplicationUrl and UseHttps correctly, and mentions app.UseHttpsRedirection() before app.UseUmbraco() in Program.cs, though it frames it as optional and uncertain rather than the way to redirect HTTP to HTTPS.",
+      "searches": 2,
+      "agent_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/application-code/backend-and-custom-logic/routing/iisrewriterules",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/upgrading-and-migrating/version-specific",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/health-check/guides/fixedapplicationurl",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/health-check/guides/httpsconfiguration",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/load-balancing",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/runtime-modes",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/security/ssl-https"
+      ],
+      "judge_cost_usd": 0.0027372
+    },
+    {
+      "id": "q44",
+      "type": "multi",
+      "question": "Why is the first page load slow after my site restarts?",
+      "expected": "A cold restart rebuilds the search indexes, and with the InMemoryAuto Models Builder mode the strongly typed models are compiled on the first request.",
+      "expected_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/templating-and-rendering/templating/modelsbuilder/builder-modes",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/hot-vs-cold-restarts"
+      ],
+      "top5": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/hot-vs-cold-restarts#in-memory-auto",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/hot-vs-cold-restarts#troubleshooting-slow-startup",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/hot-vs-cold-restarts#cold-start",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/cache/cache-seeding",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/caching/website-output-caching#per-instance-in-memory-cache-the-default"
+      ],
+      "top20": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/hot-vs-cold-restarts#in-memory-auto",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/hot-vs-cold-restarts#troubleshooting-slow-startup",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/hot-vs-cold-restarts",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/tutorials/custom-error-page#why-cant-the-app-serve-an-error-page",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/templating-and-rendering/design/partial-views#creating-a-partial-view-from-snippet",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/backoffice-essentials/creating-saving-and-publishing-content#creating-a-new-page",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/hot-vs-cold-restarts#cold-start",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/tutorials/custom-error-page#in-code-error-page-handling",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/cache/cache-seeding",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/load-balancing#how-umbraco-load-balancing-works",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/tutorials/creating-a-basic-website/creating-master-template-part-2#viewing-the-contact-us-page",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/hot-vs-cold-restarts#legacy-umbraco",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/caching/website-output-caching#per-instance-in-memory-cache-the-default",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/tutorials/custom-error-page#create-a-page-not-found-page-in-the-backoffice",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/caching/website-output-caching#why-use-output-caching",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/backoffice-essentials/copying-a-page#option-2",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/caching/website-output-caching#additional-considerations",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/tutorials/creating-a-basic-website/creating-master-template-part-2#creating-the-document-type-and-template",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api/output-caching#why-use-output-caching",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/tutorials/custom-error-page#optional-create-a-container-for-error-pages"
+      ],
+      "top5_scores": [
+        0.8917943239212036,
+        0.8663672804832458,
+        0.7674188017845154,
+        0.7303435206413269,
+        0.7126097083091736
+      ],
+      "rank5": 1,
+      "rank20": 1,
+      "answered": true,
+      "dont_know": null,
+      "cited_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/hot-vs-cold-restarts",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/cache/cache-seeding",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/hot-vs-cold-restarts",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/hot-vs-cold-restarts",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/application-code/common-pitfalls"
+      ],
+      "cost_usd": 0.00070352,
+      "total_ms": 121525.2,
+      "first_token_ms": null,
+      "answer": "After a restart, the first page load is usually slow for a few reasons. The most common is a cold restart, where the search indexes have to be rebuilt. Examine indexes can also take time to rebuild, which matters for large sites [4][3]. Other causes listed in the docs are:\n\n- **In Memory Auto models builder:** When this setting is enabled, the strongly typed models are compiled and loaded when the first page is requested. This is less noticeable on later restarts, because the compiled models are cached on disk until the models change [1].\n- **Lazy-loaded content cache:** Umbraco loads content into the cache only when it is first shown on the website, which causes a delay. The delay depends on the latency between your server and database, but is generally minimal [2].\n- **Unoptimized custom code:** Custom code that doesn't follow .NET standards can slow startup [4].\n- **Startup initialization code:** Code that runs during `UmbracoApplicationStartingNotification` can slow application startup. The docs recommend making initialization lazy where possible [5].\n\nFor pages where you don't want that delay, such as the front page, the docs describe cache seeding as a way to load content into the cache ahead of time [2]. The docs excerpts don't give the steps for configuring cache seeding or for turning off In Memory Auto, and they don't say how to identify which of these causes applies to your site.",
+      "error": null,
+      "verdict": "correct",
+      "judge_reason": "The answer gives both key facts: a cold restart rebuilds the search indexes, and InMemoryAuto compiles the strongly typed models on the first request. The extra causes it lists do not contradict the expected answer.",
+      "searches": 2,
+      "agent_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/application-code/common-pitfalls",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/caching/website-output-caching",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/configuration/webroutingsettings",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/cache/cache-seeding",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/hot-vs-cold-restarts"
+      ],
+      "judge_cost_usd": 0.0020772
+    },
+    {
+      "id": "q45",
+      "type": "multi",
+      "question": "How do I enable the Content Delivery API and cache its responses?",
+      "expected": "Set DeliveryApi:Enabled to true, then add an OutputCache section under DeliveryApi with Enabled true and ContentDuration and MediaDuration values.",
+      "expected_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api/output-caching"
+      ],
+      "top5": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api/output-caching#configuring-output-caching",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api#enable-the-content-delivery-api",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api/output-caching",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api/custom-delivery-api-endpoints#a-delivery-api-endpoint-for-content",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/caching/website-output-caching"
+      ],
+      "top20": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api#enable-the-content-delivery-api",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api/custom-delivery-api-endpoints#a-delivery-api-endpoint-for-content",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api/output-caching#configuring-output-caching",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/caching/website-output-caching",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api/output-caching#programmatic-eviction",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api#additional-configuration",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api/output-caching",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api/custom-delivery-api-endpoints#a-delivery-api-endpoint-for-content",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api/media-delivery-api#getting-started",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api#query-parameters-4",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api/output-caching#automatic-cache-eviction",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api/output-caching#debugging",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api/output-caching#additional-considerations",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api#protected-content",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api/output-caching#load-balancing-considerations",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api/output-caching#why-use-output-caching",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api/media-delivery-api#endpoints",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api/output-caching#when-not-to-use-output-caching",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/caching/website-output-caching#automatic-cache-eviction"
+      ],
+      "top5_scores": [
+        0.8669326901435852,
+        0.8414168357849121,
+        0.7619562745094299,
+        0.7136980295181274,
+        0.60942542552948
+      ],
+      "rank5": 1,
+      "rank20": 1,
+      "answered": true,
+      "dont_know": null,
+      "cited_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api/output-caching",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api/output-caching"
+      ],
+      "cost_usd": 0.00095082,
+      "total_ms": 182141.7,
+      "first_token_ms": null,
+      "answer": "To enable the Content Delivery API, set the `DeliveryApi` option in `appsettings.json` and add `.AddDeliveryApi()` in `Program.cs` [1]. To cache its responses, add an `OutputCache` section with `Enabled` set to `true` [7].\n\n**Enable the API**\n\n1. In `appsettings.json`, add `Enabled` under `Umbraco:CMS:DeliveryApi` and set it to `true` [1].\n\n```json\n{\n    \"Umbraco\": {\n        \"CMS\": {\n            \"DeliveryApi\": {\n                \"Enabled\": true\n            }\n        }\n    }\n}\n```\n\n2. In `Program.cs`, add `.AddDeliveryApi()` to `builder.CreateUmbracoBuilder()` [1].\n\n```csharp\nbuilder.CreateUmbracoBuilder()\n    .AddBackOffice()\n    .AddWebsite()\n    .AddDeliveryApi()\n    .AddComposers()\n    .Build();\n```\n\n3. Rebuild the `DeliveryAPIContentIndex` in the Examine Management dashboard (Settings section) so the multiple-items endpoint serves the latest content [1].\n\nYou can also create a new project with the API enabled by using `dotnet new umbraco -n MyProject -da` [1].\n\n**Enable output caching**\n\nAdd the `OutputCache` section under `DeliveryApi` [7]:\n\n```json\n{\n  \"Umbraco\": {\n    \"CMS\": {\n      \"DeliveryApi\": {\n        \"Enabled\": true,\n        \"OutputCache\": {\n          \"Enabled\": true,\n          \"ContentDuration\": \"00:15:00\",\n          \"MediaDuration\": \"01:00:00\"\n        }\n      }\n    }\n  }\n}\n```\n\n`Enabled` defaults to `false`. `ContentDuration` and `MediaDuration` default to 10 seconds, and set how long content and media responses stay cached [7].\n\nTo remove cached entries from custom code, inject `IDeliveryApiOutputCacheManager` and call methods such as `EvictContentAsync` or `EvictAllAsync` [9].\n\nThe docs excerpts don't cover how to configure the cache beyond these settings.",
+      "error": null,
+      "verdict": "correct",
+      "judge_reason": "The answer sets DeliveryApi Enabled to true and adds an OutputCache section with Enabled true, ContentDuration and MediaDuration, matching the expected answer; extra details such as AddDeliveryApi() and the Examine rebuild do not contradict it.",
+      "searches": 2,
+      "agent_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/caching/website-output-caching",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api/custom-delivery-api-endpoints",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api/output-caching"
+      ],
+      "judge_cost_usd": 0.0028552
+    }
+  ],
+  "injection": []
+}

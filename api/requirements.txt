@@ -1,0 +1,13 @@
+# API runtime packages
+# FastAPI, pydantic-settings, httpx, the Anthropic SDK (Claude), the Langfuse SDK (tracing), SQLAlchemy + asyncpg, Alembic, PyYAML and pgvector. Pinned versions.
+
+fastapi[standard]==0.162.6
+pydantic-settings==2.16.3
+httpx==0.28.1
+anthropic==2.14.0
+langfuse==5.2.0
+sqlalchemy[asyncio]==2.1.8
+asyncpg==0.32.0
+alembic==1.20.1
+pyyaml==6.0.3
+pgvector==0.5.1

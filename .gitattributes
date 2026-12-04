@@ -1,0 +1,6 @@
+# Git attributes
+# Checks out text files with LF endings on every OS, so Prettier passes on Windows too, and keeps the architecture map out of GitHub's language stats.
+
+* text=auto eol=lf
+*.png binary
+architecture/** linguist-documentation

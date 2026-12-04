@@ -1,0 +1,9 @@
+# API dev packages
+# Runtime packages plus pytest (with pytest-cov for coverage), Ruff, mypy and the PyYAML type stubs.
+
+-r requirements.txt
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.3
+mypy==2.4.1
+types-pyyaml==6.0.12.20261111

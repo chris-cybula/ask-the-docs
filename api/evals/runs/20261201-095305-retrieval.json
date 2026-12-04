@@ -1,0 +1,306 @@
+{
+  "mode": "retrieval",
+  "started_at": "20261201-095305",
+  "git_commit": "67deef5-dirty",
+  "prompt_version": "answer-v2",
+  "models": {
+    "embedding": "voyage-4",
+    "rerank": "rerank-3",
+    "answer": "claude-haiku-5-5"
+  },
+  "settings": {
+    "rerank_candidates": 20,
+    "rerank_keep": 5,
+    "rerank_threshold": 0.55,
+    "rrf_k": 60,
+    "answer_max_tokens": 1024,
+    "voyage_requests_per_minute": 3
+  },
+  "summary": {
+    "questions": 5,
+    "answerable": 5,
+    "hit_rate_at_5": 1.0,
+    "mrr_at_5": 1.0,
+    "hit_rate_at_20": 1.0,
+    "mrr_at_20": 0.8,
+    "not_covered_refused": null,
+    "answered": null,
+    "cited_expected": null,
+    "cost_usd": 0.0,
+    "median_ms": 60194.4,
+    "median_first_token_ms": null
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "type": "how-to",
+      "question": "How do I create a Block List property?",
+      "expected_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor"
+      ],
+      "top5": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor#configure-block-list",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/tutorials/creating-custom-views-for-blocklist#creating-the-document-type",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor#creating-a-block-list-programmatically",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/tutorials/creating-custom-views-for-blocklist#configuring-the-block-list-editor",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor#editing-blocks"
+      ],
+      "top20": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/tutorials/creating-custom-views-for-blocklist#configuring-the-block-list-editor",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor#configure-block-list",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor#configure-block-list",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor#creating-a-block-list-programmatically",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor#editing-blocks",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/backoffice-extensions/extending-overview/extension-types/property-editor-ui/property-editor-uis#block-list",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor#controller",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor#request-models",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/backoffice-extensions/extending-overview/extension-types/block-custom-view",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/headless-and-apis/content-delivery-api/property-expansion-and-limiting#working-with-block-based-editors",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor#extract-block-list-content-data",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor#controller",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/tutorials/creating-custom-views-for-blocklist#creating-settings-section-for-blocks",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor#testing-the-import",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor#controller",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor#appending-to-an-existing-block-list",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/tutorials/creating-custom-views-for-blocklist#assigning-the-view-to-a-block-type",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/tutorials/creating-custom-views-for-blocklist#creating-the-document-type",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor#working-with-block-lists-programmatically",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor#setup-block-types"
+      ],
+      "top5_scores": [
+        0.8611584901809692,
+        0.8292312026023865,
+        0.7641465067863464,
+        0.7513582110404968,
+        0.7507005929946899
+      ],
+      "rank5": 1,
+      "rank20": 2,
+      "answered": null,
+      "dont_know": null,
+      "cited_pages": [],
+      "cost_usd": 0.0,
+      "total_ms": 1020.3,
+      "first_token_ms": null,
+      "answer": null,
+      "error": null
+    },
+    {
+      "id": "q02",
+      "type": "how-to",
+      "question": "How do I register a notification handler?",
+      "expected_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/notification-handler"
+      ],
+      "top5": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/notification-handler#registering-notification-handlers",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/notification-handler#registering-notification-handlers-in-the-program-class",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/application-code/backend-and-custom-logic/subscribing-to-notifications#register-the-notification-handler",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/notification-handler#notification-registration",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/tutorials/getting-started-with-entity-framework-core#step-6-register-the-notification-handler"
+      ],
+      "top20": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/notification-handler#registering-notification-handlers-in-the-program-class",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/notification-handler#registering-notification-handlers-in-a-composer",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications#registering-notifications",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/notification-handler#registering-notification-handlers",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/notification-handler",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/application-code/backend-and-custom-logic/subscribing-to-notifications#register-the-notification-handler",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/notification-handler#notification-registration",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/notification-handler#notification-handler",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/application-code/backend-and-custom-logic/subscribing-to-notifications#create-a-notification-handler",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/creating-and-publishing-notifications#creating-and-publishing-custom-notifications",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/backoffice-extensions/foundation/notifications#show-a-notification",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications/notification-handler",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/application-code/backend-and-custom-logic/subscribing-to-notifications#implement-the-handle-method",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications#other-notifications",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/server-events#extending-server-events",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/application-code/backend-and-custom-logic/subscribing-to-notifications#inject-a-logger-for-logging",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/application-code/backend-and-custom-logic/using-ioc#registering-dependencies-in-the-program.cs-file",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/notifications#notifications",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/configuration/healthchecks#notification-methods",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/tutorials/getting-started-with-entity-framework-core#step-6-register-the-notification-handler"
+      ],
+      "top5_scores": [
+        0.9129392504692078,
+        0.911164402961731,
+        0.9106968641281128,
+        0.8761631846427917,
+        0.8276373744010925
+      ],
+      "rank5": 1,
+      "rank20": 1,
+      "answered": null,
+      "dont_know": null,
+      "cited_pages": [],
+      "cost_usd": 0.0,
+      "total_ms": 60205.6,
+      "first_token_ms": null,
+      "answer": null,
+      "error": null
+    },
+    {
+      "id": "q03",
+      "type": "how-to",
+      "question": "How do I install the packages for storing media in Azure Blob Storage?",
+      "expected_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/filesystemproviders/azure-blob-storage"
+      ],
+      "top5": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/filesystemproviders/azure-blob-storage#installing-the-package",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/filesystemproviders/azure-blob-storage#installing-through-command-line",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/filesystemproviders/azure-blob-storage#setting-the-services-and-middleware",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/filesystemproviders/azure-blob-storage",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/filesystemproviders/azure-blob-storage#configuring-blob-storage"
+      ],
+      "top20": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/filesystemproviders/azure-blob-storage#installing-the-package",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/filesystemproviders/azure-blob-storage#installing-through-command-line",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/filesystemproviders/azure-blob-storage",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/filesystemproviders/azure-blob-storage#existing-media-files",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/packages/installing-and-uninstalling-packages",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/filesystemproviders/azure-blob-storage#setting-the-services-and-middleware",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/filesystemproviders/azure-blob-storage#configuring-blob-storage",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/security/key-vault#link-our-key-vault-secret-to-an-azure-web-app",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/packages/installing-and-uninstalling-packages#removing-package-leftovers-from-the-backoffice",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/packages/creating-a-package#custom-package-migration",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/packages#integration-extensions",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/content-types-and-structure/data/creating-media",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/security/key-vault#install-key-vault-via-nuget",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/security/key-vault#installing-through-command-line",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/packages/installing-and-uninstalling-packages#uninstalling-packages-like-the-seochecker",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/running-umbraco-in-docker#media",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/packages/creating-a-package#installing-a-nuget-package",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/filesystemproviders#stylesheet-filesystem",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/azure-web-apps#storage",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/packages/installing-and-uninstalling-packages#uninstalling-packages-like-the-starterkit"
+      ],
+      "top5_scores": [
+        0.9287652969360352,
+        0.9229718446731567,
+        0.7890875935554504,
+        0.7253227233886719,
+        0.6799070239067078
+      ],
+      "rank5": 1,
+      "rank20": 1,
+      "answered": null,
+      "dont_know": null,
+      "cited_pages": [],
+      "cost_usd": 0.0,
+      "total_ms": 330.2,
+      "first_token_ms": null,
+      "answer": null,
+      "error": null
+    },
+    {
+      "id": "q04",
+      "type": "how-to",
+      "question": "How can I run Umbraco locally in Docker?",
+      "expected_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation/running-umbraco-on-docker-locally"
+      ],
+      "top5": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation/running-umbraco-on-docker-locally",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation/running-umbraco-on-docker-locally#option-1-using-sql-server",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation/running-umbraco-on-docker-locally#option-2-using-sqlite",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation/running-umbraco-on-docker-locally#prerequisites",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation/running-umbraco-on-docker-locally#bind-mounts-sql-server-setup"
+      ],
+      "top20": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation/running-umbraco-on-docker-locally",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation/running-umbraco-on-docker-locally#option-1-using-sql-server",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation/running-umbraco-on-docker-locally#option-2-using-sqlite",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation/running-umbraco-on-docker-locally#prerequisites",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation/running-umbraco-on-docker-locally#useful-commands",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation/running-umbraco-on-docker-locally#bind-mounts-sql-server-setup",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/running-umbraco-in-docker#what-is-docker",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/running-umbraco-in-docker#the-docker-file-system",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/running-umbraco-in-docker#required-files",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation/running-umbraco-on-docker-locally#template-options-sql-server-only",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/running-umbraco-in-docker#general-file-system-consideration",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation/running-umbraco-on-linux-macos#how-to-get-started-running-umbraco-cms-on-linux-or-macos",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/run-in-production/infrastructure-and-ops/server-setup/running-umbraco-in-docker",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/tutorials/creating-a-custom-dashboard/adding-localization-to-the-dashboard#register-localization-files",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/tutorials/creating-a-custom-dashboard/adding-localization-to-the-dashboard#register-localization-files",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/backoffice-extensions/foundation/localization#umbraco-controller",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/backoffice-extensions/foundation/localization#umbraco-element",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/get-started/installation/unattended-install#cli",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/backoffice-extensions/foundation/localization#using-arguments",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/extend-your-project/server-side-extensions/language-files#.net-localization"
+      ],
+      "top5_scores": [
+        0.9206748008728027,
+        0.8952399492263794,
+        0.8823727965354919,
+        0.803200364112854,
+        0.7615569233894348
+      ],
+      "rank5": 1,
+      "rank20": 1,
+      "answered": null,
+      "dont_know": null,
+      "cited_pages": [],
+      "cost_usd": 0.0,
+      "total_ms": 60194.4,
+      "first_token_ms": null,
+      "answer": null,
+      "error": null
+    },
+    {
+      "id": "q05",
+      "type": "how-to",
+      "question": "How do I render a partial view inside a template?",
+      "expected_pages": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/templating-and-rendering/design/partial-views"
+      ],
+      "top5": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/templating-and-rendering/design/partial-views#creating-a-folder",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/templating-and-rendering/templates#injecting-partial-views",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/tutorials/members-registration-and-login#render-the-partial-views-in-the-template",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/templating-and-rendering/templating/mvc/partial-views#example",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/templating-and-rendering/design/partial-views"
+      ],
+      "top20": [
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/templating-and-rendering/templates#injecting-partial-views",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/templating-and-rendering/design/partial-views#creating-a-folder",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/templating-and-rendering/templating/mvc/partial-views#view-locations",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/templating-and-rendering/design/partial-views#creating-a-partial-view-from-snippet",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/templating-and-rendering/design/partial-views",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/templating-and-rendering/design/partial-views#creating-an-empty-partial-view",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/templating-and-rendering/templating/mvc/partial-views#strongly-typed-partial-views",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/tutorials/members-registration-and-login#render-the-partial-views-in-the-template",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/templating-and-rendering/design/partial-views#partial-views-in-the-backoffice",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/templating-and-rendering/templating/mvc/partial-views#example",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-list-editor#id-1.-default-rendering",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/templating-and-rendering/design/partial-views#creating-a-partial-view-from-snippet",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/templating-and-rendering/design/partial-views#creating-a-partial-view-from-snippet",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/model-your-content/property-editors/built-in-umbraco-property-editors/block-editor/block-grid-editor#rendering-the-block-areas",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/testing-and-debugging/miniprofiler#profiling-views-and-partials",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/tutorials/members-registration-and-login#create-partial-views-for-registration-and-login",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/templating-and-rendering/templating/mvc/views#rendering-a-field-in-a-strongly-typed-view",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/templating-and-rendering/templating/mvc/partial-views",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/templating-and-rendering/templates#inheriting-a-template",
+        "https://docs.umbraco.com/umbraco-cms/17.latest/develop-with-umbraco/templating-and-rendering/templating/mvc#views"
+      ],
+      "top5_scores": [
+        0.8893784880638123,
+        0.8746798038482666,
+        0.825267493724823,
+        0.7973400950431824,
+        0.6918185949325562
+      ],
+      "rank5": 1,
+      "rank20": 2,
+      "answered": null,
+      "dont_know": null,
+      "cited_pages": [],
+      "cost_usd": 0.0,
+      "total_ms": 60500.4,
+      "first_token_ms": null,
+      "answer": null,
+      "error": null
+    }
+  ],
+  "injection": []
+}

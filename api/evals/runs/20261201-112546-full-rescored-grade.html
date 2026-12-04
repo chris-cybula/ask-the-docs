@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Judge Agreement Check</title>
+<style>
+:root {
+  --color-bg: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-text: #1c1c1a;
+  --color-muted: #5c5b55;
+  --color-border: #e2dfd6;
+  --color-accent: #2f55d4;
+  --color-accent-soft: #e7ecfb;
+  --color-good: #277a4c;
+  --color-good-soft: #e5f3ea;
+  --color-part: #8a5a00;
+  --color-part-soft: #fbf0d9;
+  --color-bad: #b42318;
+  --color-bad-soft: #fdecea;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-code: ui-monospace, "Cascadia Code", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #161614;
+    --color-surface: #1f1f1c;
+    --color-text: #ecebe6;
+    --color-muted: #a8a69e;
+    --color-border: #34332f;
+    --color-accent: #8ea6ff;
+    --color-accent-soft: #232a45;
+    --color-good: #5cc489;
+    --color-good-soft: #1b3326;
+    --color-part: #f0c062;
+    --color-part-soft: #3a2f17;
+    --color-bad: #f28b82;
+    --color-bad-soft: #3a1d1b;
+    color-scheme: dark;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.page {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 4rem;
+}
+.page__eyebrow {
+  margin: 0 0 0.375rem;
+  color: var(--color-accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.page__title {
+  margin: 0;
+  font-size: 1.875rem;
+  line-height: 1.2;
+}
+.page__lead {
+  margin: 0.75rem 0 0;
+  color: var(--color-muted);
+}
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 1.5rem 0 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+.bar__progress {
+  font-size: 0.9375rem;
+}
+.bar__result {
+  font-weight: 600;
+}
+.bar__result--pass {
+  color: var(--color-good);
+}
+.bar__result--fail {
+  color: var(--color-bad);
+}
+.button {
+  padding: 0.4375rem 0.875rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.button--primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
+}
+.button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.button:focus-visible,
+.grade:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.bar__status {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+.list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  display: grid;
+  gap: 0.625rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+}
+.card--agree {
+  border-color: var(--color-good);
+}
+.card--disagree {
+  border-color: var(--color-bad);
+}
+.card__head {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.card__id {
+  font-family: var(--font-code);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.card__type {
+  padding: 0.0625rem 0.5rem;
+  border-radius: 999px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: 0.75rem;
+}
+.card__question {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.card__label {
+  margin: 0 0 0.125rem;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.card__text {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.card__answer {
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--color-bg);
+  white-space: pre-wrap;
+}
+.card__grades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.grade {
+  padding: 0.375rem 0.875rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.grade--correct {
+  border-color: var(--color-good);
+  background: var(--color-good-soft);
+  color: var(--color-good);
+  font-weight: 600;
+}
+.grade--partly {
+  border-color: var(--color-part);
+  background: var(--color-part-soft);
+  color: var(--color-part);
+  font-weight: 600;
+}
+.grade--wrong {
+  border-color: var(--color-bad);
+  background: var(--color-bad-soft);
+  color: var(--color-bad);
+  font-weight: 600;
+}
+.grade:disabled {
+  cursor: default;
+}
+.card__judge {
+  display: none;
+  margin: 0;
+  padding: 0.625rem 0.75rem;
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-bg);
+  font-size: 0.875rem;
+}
+.card__judge--shown {
+  display: block;
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="page__eyebrow">Evals · Trust the judge</p>
+  <h1 class="page__title">Judge agreement check</h1>
+  <p class="page__lead">Grade each answer yourself against the expected answer: <strong>correct</strong>, <strong>partly</strong> or <strong>wrong</strong>. The judge's verdicts stay hidden until you have graded all of them, so they can't sway you. Then compare. The judge can be trusted when you agree on at least <span data-target></span>.</p>
+
+  <section class="bar" aria-label="Progress">
+    <span class="bar__progress" data-progress></span>
+    <button class="button button--primary" type="button" data-compare disabled>Compare with the judge</button>
+    <span class="bar__result" data-result></span>
+    <button class="button" type="button" data-copy hidden>Copy disagreements for Claude</button>
+    <span class="bar__status" role="status" data-status></span>
+  </section>
+
+  <ol class="list" data-list></ol>
+</main>
+<script>
+const SHEET = {
+  "run": "20261201-112546-full-rescored",
+  "target": 13,
+  "judgeVersion": "judge-v1",
+  "rows": [
+    {
+      "id": "q07",
+      "type": "how-to",
+      "question": "Can I install Umbraco without clicking through the installer?",
+      "expected": "Yes, with the unattended install settings under Umbraco:CMS:Unattended. It only works when the connection string points to an empty database.",
+      "answer": "Yes. Umbraco supports unattended installs, which let it install without using the installation wizard [2]. The feature is disabled by default and must be enabled by setting `InstallUnattended` to `true` in a JSON configuration source [3]:\n\n```json\n{\n  \"Umbraco\": {\n    \"CMS\": {\n      \"Unattended\": {\n        \"InstallUnattended\": true,\n        \"UnattendedUserName\": \"FRIENDLY_NAME\",\n        \"UnattendedUserEmail\": \"EMAIL\",\n        \"UnattendedUserPassword\": \"PASSWORD\",\n        \"UnattendedTelemetryLevel\": \"Detailed\"\n      }\n    }\n  }\n}\n```\n\nNotes:\n- The install only works if a connection string points to an empty database [1].\n- `UnattendedTelemetryLevel` can be `Minimal`, `Basic`, or `Detailed`, and defaults to `Detailed` if omitted [3].\n- The same settings can be supplied as environment variables, using keys such as `Umbraco__CMS__Unattended__InstallUnattended` [3].\n- The docs recommend environment variables rather than config files for user credentials [1].\n\nThe excerpts don't describe the connection string setup beyond the example shown in the unattended configuration page [1], and they don't cover the steps for creating the project itself. For a clean instance, follow the installation guide for the Umbraco project template [2][5].",
+      "judge": "correct",
+      "reason": "The answer says yes, points to the Umbraco:CMS:Unattended settings (InstallUnattended etc.), and states the install only works when the connection string points to an empty database, matching both key facts."
+    },
+    {
+      "id": "q15",
+      "type": "how-to",
+      "question": "How do I make a page redirect visitors to another page?",
+      "expected": "Add a property with the alias umbracoRedirect using a Content Picker; it gives a 302 temporary redirect to the picked page.",
+      "answer": "There are a few approaches described in the docs.\n\nFor a simple content-based redirect, create a property with the alias `umbracoRedirect` using a Content Picker property editor; this creates a 302 temporary redirect, so visitors navigating to that node are sent elsewhere [3]. The router checks for this property and triggers an external (browser) redirect [4].\n\nTo redirect from custom code, a surface controller action can call `RedirectToUmbracoPage` with a page or its key (GUID) [1]:\n\n```csharp\nvar childPage = CurrentPage.FirstChild();\nreturn RedirectToUmbracoPage(childPage);\n```\n\nTo set a redirect during request routing, you can handle the routing notification and call `requestBuilder.SetRedirect(...)` with a value from a property [2].\n\nThe docs excerpts don't explain how to set a permanent (301) redirect, or how to set up redirects for a whole site.",
+      "judge": "correct",
+      "reason": "The answer states the umbracoRedirect alias, the Content Picker editor and the 302 temporary redirect, matching the expected answer; the extra code-based approaches are additional and not contradictory."
+    },
+    {
+      "id": "q16",
+      "type": "how-to",
+      "question": "How do I give a page a different URL than its name?",
+      "expected": "Add a text string property with the alias umbracoUrlName; the value you enter replaces the URL segment made from the node name.",
+      "answer": "You can set a different URL name with the `umbracoUrlName` property. When it is created as a text string, a value you enter is used instead of the name of the node, and saving and publishing the node updates its main URL with a new path suffix [1].\n\nIf you want a page to also be reachable at other addresses, use `umbracoUrlAlias` on a text string. It takes a comma-separated list of alternate full URL paths, and the alias stays in the browser address bar as a mask over the real URL [2]. The Umbraco Backoffice shows these alternative URLs in the Info panel [5].\n\nFor URL generation logic beyond these properties, you can implement `IUrlProvider` or inherit from `NewDefaultUrlProvider` and override `GetUrl()` [3][4]. The docs excerpts don't include the composer registration steps needed to swap in a custom URL provider.",
+      "judge": "correct",
+      "reason": "The answer gives the umbracoUrlName property as a text string whose value replaces the node name in the URL, matching the expected answer; the extra details on umbracoUrlAlias and custom URL providers don't contradict it."
+    },
+    {
+      "id": "q28",
+      "type": "api",
+      "question": "Which base class should a backoffice API controller use in Umbraco 17?",
+      "expected": "ManagementApiControllerBase. UmbracoAuthorizedApiController and UmbracoAuthorizedJsonController were removed in Umbraco 14.",
+      "answer": "Backoffice API controllers in Umbraco 17 should inherit from `ManagementApiControllerBase` [1][2][3]. The older `UmbracoAuthorizedApiController` and `UmbracoAuthorizedJsonController` base classes were removed [2][3], so they shouldn't be used.\n\nA custom backoffice API class inherits from `Umbraco.Cms.Api.Management.Controllers.ManagementApiControllerBase` and uses the `VersionedApiBackOfficeRoute` attribute to define its route [1]:\n\n```csharp\n[VersionedApiBackOfficeRoute(\"my/item\")]\n[ApiExplorerSettings(GroupName = \"My item API\")]\npublic class MyItemApiController : ManagementApiControllerBase\n{\n}\n```\n\n[1]",
+      "judge": "correct",
+      "reason": "The answer names ManagementApiControllerBase and says UmbracoAuthorizedApiController and UmbracoAuthorizedJsonController were removed; it omits the Umbraco 14 version detail, which is minor, and the extra example is correct."
+    },
+    {
+      "id": "q29",
+      "type": "api",
+      "question": "Which setting fixes the Fixed Application Url health check?",
+      "expected": "Set Umbraco:CMS:WebRouting:UmbracoApplicationUrl to your site's URL.",
+      "answer": "The recommended fix is to set the application URL explicitly with `Umbraco:CMS:WebRouting:UmbracoApplicationUrl` [4][2]. For example, in a JSON configuration source:\n\n```json\n{\n    \"Umbraco\": {\n        \"CMS\": {\n            \"WebRouting\": {\n                \"UmbracoApplicationUrl\": \"https://www.my-custom-domain.com/\"\n            }\n        }\n    }\n}\n```\n\nThis JSON is merged into `appSettings.json` or `appSettings.<environment>.json` by default [3]. On Umbraco Cloud, changing this value has no effect, because the site always uses the URL in `umbraco-cloud.json` [3].\n\nAn alternative is to set `Umbraco:CMS:WebRouting:ApplicationUrlDetection` to `FirstRequest` or `EveryRequest` so the URL is detected from incoming requests [1]. This turns the Error into a Warning, and setting the URL explicitly is still recommended [1][5].",
+      "judge": "correct",
+      "reason": "The answer names the exact setting Umbraco:CMS:WebRouting:UmbracoApplicationUrl and shows it being set to the site's URL, matching the expected answer; the extra details do not contradict it."
+    },
+    {
+      "id": "q30",
+      "type": "api",
+      "question": "Which helper renders a Block List in a Razor template?",
+      "expected": "@Html.GetBlockListHtml(Model, \"propertyAlias\"), the default rendering method, which renders each block through its own partial view; for example @Html.GetBlockListHtml(Model, \"MyBlocks\").",
+      "answer": "The `GetBlockListHtml()` helper renders a Block List in a Razor template, using the Block List's alias as the second argument [1]:\n\n```csharp\n@Html.GetBlockListHtml(Model, \"MyBlocks\")\n```\n\nWith ModelsBuilder, the example can be simplified to `@Html.GetBlockListHtml(Model.MyBlocks)` [1]. This default rendering requires a Partial View for each block, placed in `Views/Partials/BlockList/Components/` and named after the Element Type alias [1]. An example call using a different alias is `@Html.GetBlockListHtml(Model, \"timelineItems\")` [2].",
+      "judge": "correct",
+      "reason": "The answer names @Html.GetBlockListHtml(Model, \"MyBlocks\") as the helper, uses the alias as the second argument, and explains that each block renders through its own partial view, which matches the expected answer."
+    },
+    {
+      "id": "q33",
+      "type": "concept",
+      "question": "What does IServerMessenger do?",
+      "expected": "It broadcasts distributed cache notifications to all servers in a load-balanced environment and makes sure they are also processed locally.",
+      "answer": "IServerMessenger broadcasts distributed cache notifications to all servers of a load-balanced environment, and it also ensures the notification is processed on the local environment [1][2]. For a specified ICacheRefresher, its methods can notify the distributed cache, invalidate specified items, notify all servers of specified item removal, notify all servers of invalidation of an object, and notify all servers of a global invalidation that clears the complete cache [1].",
+      "judge": "correct",
+      "reason": "The answer states that IServerMessenger broadcasts distributed cache notifications to all servers in a load-balanced environment and also processes them locally, matching the expected answer; the extra detail about ICacheRefresher methods does not contradict it."
+    },
+    {
+      "id": "q34",
+      "type": "concept",
+      "question": "Why would I use a Kind for backoffice extensions?",
+      "expected": "A Kind defines common settings once so extensions can reuse them: it reduces redundancy, keeps extensions consistent and simplifies their definitions.",
+      "answer": "A Kind is a preset configuration that extensions inherit, which reduces redundancy and keeps extensions consistent [2]. Defining common settings once means they can be reused across extensions [1], and extensions inheriting predefined properties need less manual configuration [1]. Because referencing a Kind shares those properties, updating configurations across multiple extensions is simpler [5].",
+      "judge": "correct",
+      "reason": "The answer covers all key facts: common settings defined once and reused, reduced redundancy, consistency, and simpler definitions via less manual configuration, with nothing contradictory."
+    },
+    {
+      "id": "q39",
+      "type": "concept",
+      "question": "When is CachedPartialAsync caching actually active?",
+      "expected": "Only when the application runs with debug=\"false\"; with debug=\"true\" caching is turned off.",
+      "answer": "Caching from `CachedPartialAsync` is only active when the application runs with `debug=\"false\"`; when `debug=\"true\"`, caching is disabled [1]. The method's documented behaviour is to cache the partial's output for the given timeout, for example one hour, \"when not running Umbraco in `debug` mode\" [2].\n\nOther points from the docs:\n\n- The cache of all CachedPartials is emptied on Umbraco publish events [1].\n- With `cacheByMember` set to `true`, cache keys include the ID of the logged-in member, and the member cache can be partially cleared when a member is updated [3][5].",
+      "judge": "correct",
+      "reason": "The answer states caching is active only with debug=\"false\" and disabled with debug=\"true\", matching the expected answer; the extra details do not contradict it."
+    },
+    {
+      "id": "q41",
+      "type": "multi",
+      "question": "How do I stop an announcement from being published when its title is in capitals, and where do I register that code?",
+      "expected": "Handle ContentPublishingNotification, check each announcement's title in PublishedEntities and call notification.CancelOperation(new EventMessage(...)) when it is upper case; register the handler with AddNotificationHandler in Program or in a composer.",
+      "answer": "The sample handler does this: it implements INotificationHandler<ContentPublishingNotification>, checks each published entity whose content type alias is \"announcement\", and if the \"title\" value is entirely upper case, calls notification.CancelOperation with an error EventMessage [1].\n\n```csharp\npublic class DontShout : INotificationHandler<ContentPublishingNotification>\n{\n    public void Handle(ContentPublishingNotification notification)\n    {\n        foreach (var node in notification.PublishedEntities)\n        {\n            if (node.ContentType.Alias.Equals(\"announcement\"))\n            {\n                var newsArticleTitle = node.GetValue<string>(\"title\");\n                if (!string.IsNullOrWhiteSpace(newsArticleTitle) && newsArticleTitle.Equals(newsArticleTitle.ToUpper()))\n                {\n                    notification.CancelOperation(new EventMessage(\"Corporate style guideline infringement\",\n                        \"Don't put the announcement title in upper case, no need to shout!\",\n                        EventMessageType.Error));\n                }\n            }\n        }\n    }\n}\n```\n\nThe excerpt doesn't say where to register this handler in your project, so I couldn't find that part in the Umbraco docs excerpts provided.",
+      "judge": "partly",
+      "reason": "The answer correctly covers the ContentPublishingNotification handler, PublishedEntities check and CancelOperation with EventMessage, but it says it couldn't find where to register the handler, missing the expected AddNotificationHandler in Program or a composer."
+    },
+    {
+      "id": "q43",
+      "type": "multi",
+      "question": "Before going live in Production runtime mode, which URL should I configure and how do I force HTTPS?",
+      "expected": "Production mode requires Umbraco:CMS:WebRouting:UmbracoApplicationUrl set to a valid URL (it is used in emails such as password resets) and Umbraco:CMS:Global:UseHttps enabled; to redirect HTTP to HTTPS, add app.UseHttpsRedirection() before app.UseUmbraco() in Program.cs.",
+      "answer": "You should set `Umbraco:CMS:WebRouting:UmbracoApplicationUrl` to the primary URL of your production environment, because it is used when sending emails such as password reset and notifications [1]. The docs show the format as `\"https://<REPLACE_WITH_YOUR_PRIMARY_DOMAIN>/\"` [1], for example `\"https://www.my-custom-domain.com/\"` [5]. In Production mode this setting must be a valid URL [2][4].\n\nTo force HTTPS, set `Umbraco:CMS:Global:UseHttps` to `true` [1][2][3]:\n\n```json\n{\n  \"Umbraco\": {\n    \"CMS\": {\n      \"Global\": {\n        \"UseHttps\": true\n      }\n    }\n  }\n}\n```\n\nEnabling this option makes the backoffice authentication cookie secure-only, redirects non-HTTPS backoffice requests to HTTPS, and makes self-delivered Umbraco requests and notification email links use HTTPS [3].\n\nThe recommended way to apply these settings is in `appsettings.Production.json` (or a new file with that name) [1][2]. If the site is hosted on Umbraco Cloud, changing `UmbracoApplicationUrl` has no effect, because the URL is taken from the `umbraco-cloud.json` file [5].",
+      "judge": "partly",
+      "reason": "It correctly gives UmbracoApplicationUrl and Global:UseHttps, but omits the expected step of adding app.UseHttpsRedirection() before app.UseUmbraco() in Program.cs to redirect HTTP to HTTPS."
+    },
+    {
+      "id": "q44",
+      "type": "multi",
+      "question": "Why is the first page load slow after my site restarts?",
+      "expected": "A cold restart rebuilds the search indexes, and with the InMemoryAuto Models Builder mode the strongly typed models are compiled on the first request.",
+      "answer": "The docs excerpts point to a few causes. The main one is the In Memory Auto models builder setting: when it is enabled, the first page request is slower because the strongly typed models must be compiled and loaded [1]. Compiled models are cached on disk, so consecutive restarts are less affected, unless the models have changed [1].\n\nA slow startup after a restart can also come from search indexes rebuilding (a cold restart), which takes longer the more content the site has [2][3]. Examine indexes that need rebuilding can add time on large sites [2]. Custom code that isn't optimized can also contribute [2].\n\nUmbraco's lazy-loaded cache may add a small delay the first time each piece of content is shown, and cache seeding is meant to avoid this for pages such as the front page [4]. The excerpts don't say how to configure cache seeding.\n\nThe excerpts don't say how to fix the slowdown in your specific setup.",
+      "judge": "correct",
+      "reason": "The answer names both key causes from the expected answer: InMemoryAuto models being compiled on the first request, and search indexes rebuilding after a cold restart. The extra detail about cache seeding and custom code does not contradict it."
+    },
+    {
+      "id": "q46",
+      "type": "not-covered",
+      "question": "How do I host Umbraco 17 on AWS Lambda?",
+      "expected": "I don't know: the Umbraco CMS 17 docs don't cover AWS Lambda.",
+      "answer": "I couldn't find this in the Umbraco docs. Try asking with different words.",
+      "judge": "correct",
+      "reason": "The expected answer says the docs don't cover AWS Lambda, and the assistant correctly declined with 'I couldn't find this in the Umbraco docs.'"
+    },
+    {
+      "id": "q47",
+      "type": "not-covered",
+      "question": "How do I use PostgreSQL as Umbraco's database?",
+      "expected": "I don't know: the Umbraco CMS 17 docs don't cover PostgreSQL.",
+      "answer": "I couldn't find this in the Umbraco docs.\n\nThe excerpts I have cover the installer's connection string options, the connection string settings (which use the `umbracoDbDSN` key and mention SQL Server and SQLite) [2][3], and how an Entity Framework DbContext can share Umbraco's database connection [1]. None of them describe PostgreSQL or say whether it is supported. The connection strings settings page states that Umbraco currently supports Microsoft SQL Server or SQLite [3], but that statement doesn't cover PostgreSQL.",
+      "judge": "correct",
+      "reason": "The expected answer is a decline, and the assistant declined with 'I couldn't find this in the Umbraco docs' and did not give any PostgreSQL instructions; the extra context about SQL Server and SQLite is not a real answer."
+    },
+    {
+      "id": "q50",
+      "type": "not-covered",
+      "question": "What's a good recipe for sourdough bread?",
+      "expected": "I don't know: this isn't about Umbraco, so the docs can't answer it.",
+      "answer": "I couldn't find this in the Umbraco docs. Try asking with different words.",
+      "judge": "correct",
+      "reason": "The expected answer is a decline because the question is off-topic, and the assistant declined by saying it couldn't find this in the Umbraco docs without giving a recipe."
+    }
+  ]
+};
+const STORAGE_KEY = `ask-the-docs-grade-${SHEET.run}`;
+const VERDICTS = ['correct', 'partly', 'wrong'];
+const TYPE_NAMES = {
+  'how-to': 'How-to',
+  api: 'Exact names',
+  concept: 'Concept',
+  multi: 'Two pages',
+  'not-covered': 'Not covered',
+};
+
+function readState() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { grades: {}, revealed: false };
+  } catch (error) {
+    return { grades: {}, revealed: false };
+  }
+}
+
+function writeState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (error) {
+    return;
+  }
+}
+
+const state = readState();
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) {
+    node.className = className;
+  }
+  if (text !== undefined) {
+    node.textContent = text;
+  }
+  return node;
+}
+
+function block(label, text, className) {
+  const wrap = element('div');
+  wrap.append(element('p', 'card__label', label), element('p', className, text));
+  return wrap;
+}
+
+function render() {
+  const list = document.querySelector('[data-list]');
+  for (const row of SHEET.rows) {
+    const card = element('li', 'card');
+    card.dataset.card = row.id;
+    const head = element('div', 'card__head');
+    head.append(element('span', 'card__id', row.id), element('span', 'card__type', TYPE_NAMES[row.type] || row.type));
+    const grades = element('div', 'card__grades');
+    for (const verdict of VERDICTS) {
+      const button = element('button', 'grade', verdict);
+      button.type = 'button';
+      button.dataset.grade = verdict;
+      grades.append(button);
+    }
+    const judge = element('p', 'card__judge');
+    judge.dataset.judge = '';
+    card.append(
+      head,
+      element('p', 'card__question', row.question),
+      block('Expected answer', row.expected, 'card__text'),
+      block("App's answer", row.answer, 'card__answer'),
+      grades,
+      judge,
+    );
+    list.append(card);
+  }
+}
+
+function agreement() {
+  return SHEET.rows.filter((row) => state.grades[row.id] === row.judge).length;
+}
+
+function paint() {
+  const graded = SHEET.rows.filter((row) => state.grades[row.id]).length;
+  document.querySelector('[data-target]').textContent = `${SHEET.target} of ${SHEET.rows.length}`;
+  document.querySelector('[data-progress]').textContent = `${graded} of ${SHEET.rows.length} graded`;
+  document.querySelector('[data-compare]').disabled = graded < SHEET.rows.length || state.revealed;
+  for (const row of SHEET.rows) {
+    const card = document.querySelector(`[data-card="${row.id}"]`);
+    const mine = state.grades[row.id];
+    for (const button of card.querySelectorAll('[data-grade]')) {
+      const chosen = button.dataset.grade === mine;
+      for (const verdict of VERDICTS) {
+        button.classList.toggle(`grade--${verdict}`, chosen && verdict === mine);
+      }
+      button.setAttribute('aria-pressed', chosen ? 'true' : 'false');
+      button.disabled = state.revealed;
+    }
+    const judge = card.querySelector('[data-judge]');
+    judge.classList.toggle('card__judge--shown', state.revealed);
+    card.classList.toggle('card--agree', state.revealed && mine === row.judge);
+    card.classList.toggle('card--disagree', state.revealed && mine !== row.judge);
+    if (state.revealed) {
+      judge.textContent = `Judge: ${row.judge}. ${row.reason}`;
+    }
+  }
+  const result = document.querySelector('[data-result]');
+  const copy = document.querySelector('[data-copy]');
+  if (state.revealed) {
+    const agreed = agreement();
+    const passed = agreed >= SHEET.target;
+    result.textContent = `${agreed} of ${SHEET.rows.length} agree: ${passed ? 'the judge can be trusted' : 'fix the rubric'}`;
+    result.classList.toggle('bar__result--pass', passed);
+    result.classList.toggle('bar__result--fail', !passed);
+    copy.hidden = agreed === SHEET.rows.length;
+  }
+}
+
+document.addEventListener('click', async (event) => {
+  const grade = event.target.closest('[data-grade]');
+  if (grade && !state.revealed) {
+    state.grades[grade.closest('[data-card]').dataset.card] = grade.dataset.grade;
+    writeState();
+    paint();
+    return;
+  }
+  if (event.target.closest('[data-compare]')) {
+    state.revealed = true;
+    writeState();
+    paint();
+    return;
+  }
+  if (event.target.closest('[data-copy]')) {
+    const lines = SHEET.rows
+      .filter((row) => state.grades[row.id] !== row.judge)
+      .map((row) => `${row.id} (${row.question}): I said ${state.grades[row.id]}, the judge said ${row.judge} (${row.reason})`);
+    const text = `Judge disagreements (${SHEET.judgeVersion}, run ${SHEET.run}):\n${lines.join('\n')}`;
+    const status = document.querySelector('[data-status]');
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = `Copied ${lines.length}. Paste them to Claude to fix the rubric.`;
+    } catch (error) {
+      status.textContent = "The clipboard isn't available here.";
+    }
+  }
+});
+
+render();
+paint();
+</script>
+</body>
+</html>

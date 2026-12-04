@@ -1,0 +1,929 @@
+<svg viewBox="0 0 1460 1140" role="img" aria-label="Ask the Docs architecture" data-map="" xmlns="http://www.w3.org/2000/svg" width="1460" height="1140"><style>:root {
+  color-scheme: light;
+  --ground: #f5f7f9;
+  --surface: #ffffff;
+  --surface-2: #eef1f6;
+  --ink: #19212e;
+  --ink-soft: #404b5c;
+  --muted: #6b7788;
+  --border: #e1e6ed;
+  --accent: #1d5fa8;
+  --accent-soft: #e7f0fa;
+  --accent-line: #bcd4ee;
+  --warm: #b0631a;
+  --warm-soft: #f6ecdf;
+  --warm-line: #e7cfac;
+  --db: #1f7a6c;
+  --db-soft: #e4f2ef;
+  --db-line: #b9ddd6;
+  --type: #6a47c0;
+  --type-soft: #f0ebfb;
+  --type-line: #d4c7f2;
+  --ext: #b8336a;
+  --ext-soft: #fbe9f1;
+  --ext-line: #efc3d6;
+  --call: #3d4757;
+  --badge-ink: #ffffff;
+  --code-ink: #232d3c;
+  --shadow: 0 1px 2px rgba(20, 30, 50, 0.05), 0 6px 20px rgba(20, 30, 50, 0.06);
+}
+@media (prefers-color-scheme: dark) { :root {
+  color-scheme: dark;
+  --ground: #0d121e;
+  --surface: #141b2a;
+  --surface-2: #1a2233;
+  --ink: #e8edf4;
+  --ink-soft: #b4bece;
+  --muted: #8592a4;
+  --border: #26314a;
+  --accent: #66a2ee;
+  --accent-soft: #16243c;
+  --accent-line: #2c456b;
+  --warm: #e0a660;
+  --warm-soft: #2a2012;
+  --warm-line: #4a3a1e;
+  --db: #5fc2b0;
+  --db-soft: #10262a;
+  --db-line: #1f4a4a;
+  --type: #b79cf2;
+  --type-soft: #211a36;
+  --type-line: #43366b;
+  --ext: #f28bb8;
+  --ext-soft: #2e1624;
+  --ext-line: #5c2c46;
+  --call: #c3ccd9;
+  --badge-ink: #0d121e;
+  --code-ink: #d6dfee;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 26px rgba(0, 0, 0, 0.35);
+} }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+.layout {
+  max-width: 82.5rem;
+  margin-inline: auto;
+  padding: 0 1.5rem 4rem;
+}
+
+.hero {
+  padding-top: 2.5rem;
+}
+
+.hero__eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font: 600 0.75rem/1.3 ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero__title {
+  margin: 0.25em 0 0;
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 4.6vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.inline-code {
+  padding: 0 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--code-ink);
+  font-family: ui-monospace, monospace;
+  font-size: 0.86em;
+  word-break: break-word;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.tabs {
+  display: flex;
+  flex: 1 1 35rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tabs__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.125rem;
+  padding: 0.5rem 0.875rem 0.5625rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+}
+
+.tabs__tab:hover {
+  border-color: var(--accent-line);
+}
+
+.tabs__tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tabs__tab[aria-selected="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.tabs__tab[aria-selected="true"] .tabs__name {
+  color: var(--accent);
+}
+
+.tabs__name {
+  color: var(--ink);
+  font-size: 0.90625rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.tabs__sub {
+  color: var(--muted);
+  font: 500 0.71875rem/1.2 ui-monospace, monospace;
+}
+
+.figure {
+  margin: 0.875rem 0 1.5rem;
+  padding: 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.figure__hint {
+  display: none;
+  padding: 0.125rem 0.375rem 0.5rem;
+  color: var(--muted);
+  font: 500 0.75rem/1.3 ui-monospace, monospace;
+}
+
+.figure__scroller {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.figure__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.375rem;
+  margin-top: 0.375rem;
+  padding: 0.625rem 0.375rem 0.25rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font: 500 0.75rem/1.3 ui-monospace, monospace;
+}
+
+.figure__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  min-width: 70rem;
+  height: auto;
+  user-select: none;
+}
+
+.map__zone-box {
+  fill: var(--surface-2);
+  stroke: var(--border);
+  stroke-dasharray: 4 4;
+}
+
+.map__zone-label {
+  fill: var(--muted);
+  font: 600 0.6875rem ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.map__marker-head--call {
+  fill: var(--call);
+}
+
+.map__marker-head--data {
+  fill: var(--db);
+}
+
+.map__marker-head--config {
+  fill: var(--warm);
+}
+
+.map__marker-head--test {
+  fill: var(--type);
+}
+
+.map__marker-head--model {
+  fill: var(--type);
+}
+
+.map__marker-head--ext {
+  fill: var(--ext);
+}
+
+.map__marker-head--doc {
+  fill: var(--muted);
+}
+
+.map-node {
+  cursor: pointer;
+  transition: opacity 0.18s;
+}
+
+.map-node:focus {
+  outline: none;
+}
+
+.map-node:hover .map-node__box,
+.map-node:focus-visible .map-node__box {
+  stroke-width: 2.4;
+}
+
+.map-node--dim {
+  opacity: 0.13;
+}
+
+.map-node__box {
+  stroke-width: 1.4;
+  transition: stroke-width 0.15s;
+}
+
+.map-node__box--selected {
+  stroke-width: 3;
+}
+
+.map-node__box--you {
+  fill: var(--surface);
+  stroke: var(--ink-soft);
+}
+
+.map-node__box--web {
+  fill: var(--surface);
+  stroke: var(--accent-line);
+}
+
+.map-node__box--api {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+}
+
+.map-node__box--model {
+  fill: var(--type-soft);
+  stroke: var(--type);
+}
+
+.map-node__box--test {
+  fill: var(--surface);
+  stroke: var(--type-line);
+}
+
+.map-node__box--secret {
+  fill: var(--warm-soft);
+  stroke: var(--warm);
+}
+
+.map-node__box--config {
+  fill: var(--surface);
+  stroke: var(--warm-line);
+}
+
+.map-node__box--script {
+  fill: var(--surface);
+  stroke: var(--ext-line);
+}
+
+.map-node__box--docker {
+  fill: var(--db-soft);
+  stroke: var(--db);
+}
+
+.map-node__box--site {
+  fill: var(--surface);
+  stroke: var(--db-line);
+}
+
+.map-node__box--doc {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-dasharray: 5 4;
+}
+
+.map-node__box--ext {
+  fill: var(--ext-soft);
+  stroke: var(--ext);
+}
+
+.map-node__box--data {
+  fill: var(--surface);
+  stroke: var(--db);
+}
+
+.map-node__box--crawl {
+  fill: var(--surface);
+  stroke: var(--accent);
+}
+
+.map-node__box--http {
+  fill: var(--surface);
+  stroke: var(--call);
+}
+
+.map-node__box--check {
+  fill: var(--warm-soft);
+  stroke: var(--warm-line);
+}
+
+.map-node__box--app {
+  fill: var(--surface);
+  stroke: var(--accent);
+}
+
+.map-node__box--ai {
+  fill: var(--ext-soft);
+  stroke: var(--ext-line);
+}
+
+.map-node__box--guard {
+  fill: var(--surface);
+  stroke: var(--ext);
+}
+
+.map-node__title {
+  fill: var(--ink);
+  font: 600 0.9375rem system-ui, sans-serif;
+}
+
+.map-node__sub {
+  fill: var(--muted);
+  font: 500 0.71875rem ui-monospace, monospace;
+}
+
+.map-node__line {
+  fill: var(--ink-soft);
+  font: 500 0.75rem ui-monospace, monospace;
+}
+
+.map-node__tag-box {
+  fill: var(--surface-2);
+  stroke: var(--border);
+}
+
+.map-node__tag-text {
+  fill: var(--muted);
+  font: 600 0.625rem system-ui, sans-serif;
+  letter-spacing: 0.09em;
+}
+
+.map-node__info {
+  cursor: pointer;
+}
+
+.map-node__info:focus {
+  outline: none;
+}
+
+.map-node__info:hover .map-node__info-circle,
+.map-node__info:focus-visible .map-node__info-circle {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.map-node__info:hover .map-node__info-text,
+.map-node__info:focus-visible .map-node__info-text {
+  fill: var(--badge-ink);
+}
+
+.map-node__info-circle {
+  fill: var(--surface);
+  stroke: var(--muted);
+  stroke-width: 1.2;
+  transition: fill 0.15s, stroke 0.15s;
+}
+
+.map-node__info-text {
+  fill: var(--muted);
+  font: italic 700 0.6875rem Georgia, "Times New Roman", serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.map-edge {
+  transition: opacity 0.18s;
+}
+
+.map-edge:hover .map-edge__line {
+  stroke-width: 3.2;
+}
+
+.map-edge--dim {
+  opacity: 0.13;
+}
+
+.map-edge__hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 16;
+  cursor: help;
+}
+
+.map-edge__line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.map-edge__line--hot {
+  stroke-width: 3.4;
+}
+
+.map-edge__line--call {
+  stroke: var(--call);
+}
+
+.map-edge__line--data {
+  stroke: var(--db);
+}
+
+.map-edge__line--config {
+  stroke: var(--warm);
+  stroke-dasharray: 7 5;
+}
+
+.map-edge__line--test {
+  stroke: var(--type);
+  stroke-dasharray: 7 5;
+}
+
+.map-edge__line--model {
+  stroke: var(--type);
+}
+
+.map-edge__line--ext {
+  stroke: var(--ext);
+}
+
+.map-edge__line--doc {
+  stroke: var(--muted);
+  stroke-dasharray: 1.5 5;
+  stroke-linecap: round;
+}
+
+.map-edge__label {
+  font: 500 0.6875rem ui-monospace, monospace;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.map-edge__label--call {
+  fill: var(--ink-soft);
+}
+
+.map-edge__label--data {
+  fill: var(--db);
+}
+
+.map-edge__label--config {
+  fill: var(--warm);
+}
+
+.map-edge__label--test,
+.map-edge__label--model {
+  fill: var(--type);
+}
+
+.map-edge__label--ext {
+  fill: var(--ext);
+}
+
+.map-edge__label--doc {
+  fill: var(--muted);
+}
+
+.map-badge {
+  cursor: help;
+}
+
+.map-badge__circle {
+  stroke: var(--surface);
+  stroke-width: 2.5;
+}
+
+.map-badge__circle--call {
+  fill: var(--call);
+}
+
+.map-badge__circle--data {
+  fill: var(--db);
+}
+
+.map-badge__circle--config {
+  fill: var(--warm);
+}
+
+.map-badge__circle--test,
+.map-badge__circle--model {
+  fill: var(--type);
+}
+
+.map-badge__circle--ext {
+  fill: var(--ext);
+}
+
+.map-badge__circle--doc {
+  fill: var(--muted);
+}
+
+.map-badge__text {
+  fill: var(--badge-ink);
+  font: 700 0.71875rem system-ui, sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.guide {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 52rem;
+}
+
+.guide--hidden {
+  display: none;
+}
+
+.guide__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.guide__title {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.guide__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.guide__nav {
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font: 600 0.875rem/1 system-ui, sans-serif;
+  cursor: pointer;
+  appearance: none;
+}
+
+.guide__nav:hover {
+  border-color: var(--accent-line);
+}
+
+.guide__nav:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.guide__nav:disabled {
+  border-color: var(--border);
+  color: var(--muted);
+  opacity: 0.45;
+  cursor: default;
+}
+
+.guide__nav--hidden {
+  display: none;
+}
+
+.guide__reset {
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font: 500 0.75rem/1 ui-monospace, monospace;
+  cursor: pointer;
+  appearance: none;
+}
+
+.guide__reset:hover {
+  color: var(--ink);
+}
+
+.guide__reset:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.guide__reset--hidden {
+  display: none;
+}
+
+.guide__intro {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.guide__list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide__step {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.90625rem;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+}
+
+.guide__step:hover {
+  border-color: var(--accent-line);
+}
+
+.guide__step:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.guide__step[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.guide__num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  color: var(--badge-ink);
+  font: 700 0.75rem/1 system-ui, sans-serif;
+}
+
+.guide__num--call {
+  background: var(--call);
+}
+
+.guide__num--data {
+  background: var(--db);
+}
+
+.guide__num--config {
+  background: var(--warm);
+}
+
+.guide__num--test,
+.guide__num--model {
+  background: var(--type);
+}
+
+.guide__num--ext {
+  background: var(--ext);
+}
+
+.guide__num--doc {
+  background: var(--muted);
+}
+
+.guide__ref {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font: 500 0.75rem/1.4 ui-monospace, monospace;
+}
+
+.modal {
+  width: min(38.75rem, calc(100vw - 2rem));
+  max-height: min(86vh, 57.5rem);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+}
+
+.modal::backdrop {
+  background: rgba(8, 12, 20, 0.5);
+}
+
+.modal__inner {
+  position: relative;
+  padding: 1.375rem 1.5rem 1.5rem;
+}
+
+.modal__close {
+  position: absolute;
+  top: 1.125rem;
+  right: 1.125rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font: 500 0.75rem/1 ui-monospace, monospace;
+  cursor: pointer;
+  appearance: none;
+}
+
+.modal__close:hover {
+  color: var(--ink);
+}
+
+.modal__close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.modal__title {
+  margin: 0 0 0.25rem;
+  padding-right: 4.375rem;
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.modal__file {
+  margin: 0 0 0.625rem;
+  color: var(--muted);
+  font: 500 0.78125rem/1.4 ui-monospace, monospace;
+}
+
+.modal__text {
+  margin: 0 0 0.625rem;
+  color: var(--ink-soft);
+  font-size: 0.90625rem;
+}
+
+.modal__code {
+  margin: 0.375rem 0 0;
+  padding: 0.625rem 0.75rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--code-ink);
+  font: 500 0.78125rem/1.55 ui-monospace, monospace;
+  white-space: pre;
+}
+
+.modal__heading {
+  margin: 1rem 0 0.5rem;
+  color: var(--muted);
+  font: 600 0.71875rem/1 ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.modal__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.modal__link {
+  display: grid;
+  grid-template-columns: 0.875rem 1fr;
+  align-items: start;
+  gap: 0.5rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.modal__swatch {
+  width: 0.875rem;
+  height: 3px;
+  margin-top: 0.625rem;
+  border-radius: 2px;
+}
+
+.modal__swatch--call {
+  background: var(--call);
+}
+
+.modal__swatch--data {
+  background: var(--db);
+}
+
+.modal__swatch--config {
+  background: var(--warm);
+}
+
+.modal__swatch--test,
+.modal__swatch--model {
+  background: var(--type);
+}
+
+.modal__swatch--ext {
+  background: var(--ext);
+}
+
+.modal__swatch--doc {
+  background: var(--muted);
+}
+
+.modal__go {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  appearance: none;
+}
+
+.modal__go:hover {
+  text-decoration-color: var(--accent);
+}
+
+.modal__go:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 75rem) {
+  .figure__hint {
+    display: block;
+  }
+}
+
+@media (max-width: 37.5rem) {
+  .layout {
+    padding-inline: 1rem;
+  }
+}
+
+.legend-text { fill: var(--muted); font: 500 0.75rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style><defs><marker id="head-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" class="map__marker-head map__marker-head--call"/></marker><marker id="head-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" class="map__marker-head map__marker-head--data"/></marker><marker id="head-config" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" class="map__marker-head map__marker-head--config"/></marker><marker id="head-test" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" class="map__marker-head map__marker-head--test"/></marker><marker id="head-ext" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" class="map__marker-head map__marker-head--ext"/></marker></defs><g><rect class="map__zone-box" x="400" y="10" width="700" height="180" rx="16"/><text x="416" y="180" class="map__zone-label">api/evals/ · every change</text><rect class="map__zone-box" x="1140" y="10" width="300" height="180" rx="16"/><text x="1156" y="180" class="map__zone-label">api/experiments/</text><rect class="map__zone-box" x="20" y="230" width="340" height="270" rx="16"/><text x="36" y="490" class="map__zone-label">web/ · Next.js · :3001</text><rect class="map__zone-box" x="400" y="230" width="700" height="490" rx="16"/><text x="416" y="710" class="map__zone-label">api/ · FastAPI · :8001</text><rect class="map__zone-box" x="1140" y="230" width="300" height="180" rx="16"/><text x="1156" y="400" class="map__zone-label">api/ · Claude guard</text><rect class="map__zone-box" x="1140" y="430" width="300" height="150" rx="16"/><text x="1156" y="570" class="map__zone-label">Internet · tracing</text><rect class="map__zone-box" x="632" y="742" width="210" height="160" rx="16"/><text x="648" y="892" class="map__zone-label">Docker</text><rect class="map__zone-box" x="855" y="742" width="585" height="160" rx="16"/><text x="871" y="892" class="map__zone-label">Internet · hosted services</text><rect class="map__zone-box" x="20" y="925" width="1080" height="160" rx="16"/><text x="36" y="1075" class="map__zone-label">api/ingest/ · run once, and again when the docs change</text></g><g><g class="map-edge"><path class="map-edge__line map-edge__line--call" d="M100 142 V270" marker-end="url(#head-call)"/><text x="114" y="212" class="map-edge__label map-edge__label--call">localhost:3001</text></g><g class="map-edge"><path class="map-edge__line map-edge__line--data" d="M290 270 V142" marker-end="url(#head-data)"/><text x="304" y="212" class="map-edge__label map-edge__label--data">HTML</text></g><g class="map-edge"><path class="map-edge__line map-edge__line--call" d="M340 295 H420" marker-end="url(#head-call)"/><text x="380" y="287" class="map-edge__label map-edge__label--call" text-anchor="middle">/ask</text></g><g class="map-edge"><path class="map-edge__line map-edge__line--data" d="M420 335 H340" marker-end="url(#head-data)"/><text x="380" y="353" class="map-edge__label map-edge__label--data" text-anchor="middle">stream</text></g><g class="map-edge"><path class="map-edge__line map-edge__line--call" d="M340 415 H420" marker-end="url(#head-call)"/><text x="380" y="407" class="map-edge__label map-edge__label--call" text-anchor="middle">feedback</text></g><g class="map-edge"><path class="map-edge__line map-edge__line--config" d="M515 490 V450" marker-end="url(#head-config)"/><text x="529" y="474" class="map-edge__label map-edge__label--config">settings</text></g><g class="map-edge"><path class="map-edge__line map-edge__line--call" d="M610 300 H640" marker-end="url(#head-call)"/></g><g class="map-edge"><path class="map-edge__line map-edge__line--call" d="M420 440 H405 V845 H640" marker-end="url(#head-call)"/><text x="522" y="837" class="map-edge__label map-edge__label--call" text-anchor="middle">save feedback</text></g><g class="map-edge"><path class="map-edge__line map-edge__line--call" d="M640 360 H625 V805 H640" marker-end="url(#head-call)"/><text x="619" y="740" class="map-edge__label map-edge__label--call" text-anchor="end">save answer</text></g><g class="map-edge"><path class="map-edge__line map-edge__line--call" d="M735 380 V450" marker-end="url(#head-call)"/><text x="749" y="420" class="map-edge__label map-edge__label--call">search()</text></g><g class="map-edge"><path class="map-edge__line map-edge__line--call" d="M700 570 V770" marker-end="url(#head-call)"/><text x="686" y="680" class="map-edge__label map-edge__label--call" text-anchor="end">SQL</text></g><g class="map-edge"><path class="map-edge__line map-edge__line--data" d="M790 770 V570" marker-end="url(#head-data)"/><text x="776" y="680" class="map-edge__label map-edge__label--data" text-anchor="end">chunks</text></g><g class="map-edge"><path class="map-edge__line map-edge__line--call" d="M830 520 H850 V640 H870" marker-end="url(#head-call)"/><text x="856" y="590" class="map-edge__label map-edge__label--call">embed</text></g><g class="map-edge"><path class="map-edge__line map-edge__line--call" d="M975 380 V450" marker-end="url(#head-call)"/><text x="989" y="420" class="map-edge__label map-edge__label--call">rerank()</text></g><g class="map-edge"><path class="map-edge__line map-edge__line--call" d="M940 570 V610" marker-end="url(#head-call)"/></g><g class="map-edge"><path class="map-edge__line map-edge__line--data" d="M1040 610 V570" marker-end="url(#head-data)"/></g><g class="map-edge"><path class="map-edge__line map-edge__line--ext" d="M940 702 V770" marker-end="url(#head-ext)"/><text x="926" y="736" class="map-edge__label map-edge__label--ext" text-anchor="end">paced calls</text></g><g class="map-edge"><path class="map-edge__line map-edge__line--data" d="M1040 770 V702" marker-end="url(#head-data)"/><text x="1048" y="736" class="map-edge__label map-edge__label--data">tokens</text></g><g class="map-edge"><path class="map-edge__line map-edge__line--data" d="M870 690 H845 V820 H830" marker-end="url(#head-data)"/><text x="838" y="760" class="map-edge__label map-edge__label--data" text-anchor="end">log</text></g><g class="map-edge"><path class="map-edge__line map-edge__line--call" d="M1080 290 H1160" marker-end="url(#head-call)"/><text x="1120" y="282" class="map-edge__label map-edge__label--call" text-anchor="middle">prompt</text></g><g class="map-edge"><path class="map-edge__line map-edge__line--data" d="M1160 325 H1080" marker-end="url(#head-data)"/><text x="1120" y="343" class="map-edge__label map-edge__label--data" text-anchor="middle">tokens</text></g><g class="map-edge"><path class="map-edge__line map-edge__line--ext" d="M1160 360 H1125 V815 H1160" marker-end="url(#head-ext)"/><text x="1131" y="700" class="map-edge__label map-edge__label--ext">API call</text></g><g class="map-edge"><path class="map-edge__line map-edge__line--data" d="M1420 815 H1445 V345 H1420" marker-end="url(#head-data)"/></g><g class="map-edge"><path class="map-edge__line map-edge__line--call" d="M1380 380 V470" marker-end="url(#head-call)"/><text x="1366" y="424" class="map-edge__label map-edge__label--call" text-anchor="end">trace</text></g><g class="map-edge"><path class="map-edge__line map-edge__line--ext" d="M250 1005 H220" marker-end="url(#head-ext)"/></g><g class="map-edge"><path class="map-edge__line map-edge__line--data" d="M400 1005 H420" marker-end="url(#head-data)"/></g><g class="map-edge"><path class="map-edge__line map-edge__line--data" d="M610 1005 H640" marker-end="url(#head-data)"/></g><g class="map-edge"><path class="map-edge__line map-edge__line--data" d="M830 1005 H870" marker-end="url(#head-data)"/></g><g class="map-edge"><path class="map-edge__line map-edge__line--call" d="M1080 1000 H1110 V655 H1080" marker-end="url(#head-call)"/><text x="1104" y="915" class="map-edge__label map-edge__label--call" text-anchor="end">embed chunks</text></g><g class="map-edge"><path class="map-edge__line map-edge__line--call" d="M890 960 V920 H735 V875" marker-end="url(#head-call)"/><text x="898" y="945" class="map-edge__label map-edge__label--call">save batch</text></g><g class="map-edge"><path class="map-edge__line map-edge__line--data" d="M610 105 H640" marker-end="url(#head-data)"/></g><g class="map-edge"><path class="map-edge__line map-edge__line--test" d="M700 160 V270" marker-end="url(#head-test)"/><text x="686" y="215" class="map-edge__label map-edge__label--test" text-anchor="end">each question</text></g><g class="map-edge"><path class="map-edge__line map-edge__line--test" d="M800 160 V205 H1290 V270" marker-end="url(#head-test)"/><text x="1040" y="199" class="map-edge__label map-edge__label--test" text-anchor="middle">judge: is the answer right?</text></g><g class="map-edge"><path class="map-edge__line map-edge__line--data" d="M830 105 H870" marker-end="url(#head-data)"/></g><g class="map-edge"><path class="map-edge__line map-edge__line--test" d="M760 50 V30 H1290 V50" marker-end="url(#head-test)"/><text x="1025" y="24" class="map-edge__label map-edge__label--test" text-anchor="middle">same questions, LangChain search</text></g></g><g><g class="map-node"><rect class="map-node__box map-node__box--you" x="40" y="70" width="300" height="72" rx="10"/><rect class="map-node__tag-box" y="81" height="19" rx="9.5" x="283.5229148864746" width="45.47708511352539"/><text x="320" y="94.2" class="map-node__tag-text" text-anchor="end">USER</text><text x="54" y="96" class="map-node__title">Browser</text><text x="54" y="114" class="map-node__sub">someone with a question</text></g><g class="map-node"><rect class="map-node__box map-node__box--test" x="420" y="50" width="190" height="110" rx="10"/><rect class="map-node__tag-box" y="61" height="19" rx="9.5" x="552.8711242675781" width="46.128875732421875"/><text x="590" y="74.2" class="map-node__tag-text" text-anchor="end">DATA</text><text x="434" y="76" class="map-node__title">Eval questions</text><text x="434" y="94" class="map-node__sub">evals/questions.jsonl</text><text x="434" y="118" class="map-node__line">~50 real questions</text><text x="434" y="135" class="map-node__line">+ attack · off-topic</text></g><g class="map-node"><rect class="map-node__box map-node__box--test" x="640" y="50" width="190" height="110" rx="10"/><rect class="map-node__tag-box" y="61" height="19" rx="9.5" x="768.4104270935059" width="50.58957290649414"/><text x="810" y="74.2" class="map-node__tag-text" text-anchor="end">EVALS</text><text x="654" y="76" class="map-node__title">Eval runner</text><text x="654" y="94" class="map-node__sub">python -m evals.run</text><text x="654" y="118" class="map-node__line">right source found?</text><text x="654" y="135" class="map-node__line">answer correct?</text></g><g class="map-node"><rect class="map-node__box map-node__box--test" x="870" y="50" width="210" height="110" rx="10"/><rect class="map-node__tag-box" y="61" height="19" rx="9.5" x="1002.9303779602051" width="66.06962203979492"/><text x="1060" y="74.2" class="map-node__tag-text" text-anchor="end">REPORTS</text><text x="884" y="76" class="map-node__title">Results</text><text x="884" y="94" class="map-node__sub">evals/results/</text><text x="884" y="118" class="map-node__line">baseline + each change</text><text x="884" y="135" class="map-node__line">score · cost · speed</text></g><g class="map-node"><rect class="map-node__box map-node__box--test" x="1160" y="50" width="260" height="110" rx="10"/><rect class="map-node__tag-box" y="61" height="19" rx="9.5" x="1338.5307846069336" width="70.4692153930664"/><text x="1400" y="74.2" class="map-node__tag-text" text-anchor="end">COMPARE</text><text x="1174" y="76" class="map-node__title">LangChain search</text><text x="1174" y="94" class="map-node__sub">experiments/langchain_search.py</text><text x="1174" y="118" class="map-node__line">same search, rebuilt</text><text x="1174" y="135" class="map-node__line">same questions, scored</text></g><g class="map-node"><rect class="map-node__box map-node__box--web" x="40" y="270" width="300" height="90" rx="10"/><rect class="map-node__tag-box" y="281" height="19" rx="9.5" x="283.482177734375" width="45.517822265625"/><text x="320" y="294.2" class="map-node__tag-text" text-anchor="end">PAGE</text><text x="54" y="296" class="map-node__title">Chat page</text><text x="54" y="314" class="map-node__sub">web/src/app/page.tsx</text><text x="54" y="338" class="map-node__line">answer streams in</text></g><g class="map-node"><rect class="map-node__box map-node__box--web" x="40" y="385" width="300" height="90" rx="10"/><rect class="map-node__tag-box" y="396" height="19" rx="9.5" x="283.482177734375" width="45.517822265625"/><text x="320" y="409.2" class="map-node__tag-text" text-anchor="end">PAGE</text><text x="54" y="411" class="map-node__title">Sources + feedback</text><text x="54" y="429" class="map-node__sub">web/src/components</text><text x="54" y="453" class="map-node__line">cited sections · thumbs</text></g><g class="map-node"><rect class="map-node__box map-node__box--api" x="420" y="270" width="190" height="180" rx="10"/><rect class="map-node__tag-box" y="281" height="19" rx="9.5" x="538.7353935241699" width="60.26460647583008"/><text x="590" y="294.2" class="map-node__tag-text" text-anchor="end">ROUTES</text><text x="434" y="296" class="map-node__title">main.py</text><text x="434" y="314" class="map-node__sub">api/app · FastAPI</text><text x="434" y="338" class="map-node__line">POST /ask/stream</text><text x="434" y="355" class="map-node__line">POST …/feedback</text><text x="434" y="372" class="map-node__line">GET /health</text></g><g class="map-node"><rect class="map-node__box map-node__box--config" x="420" y="490" width="190" height="100" rx="10"/><rect class="map-node__tag-box" y="501" height="19" rx="9.5" x="528.8974189758301" width="70.10258102416992"/><text x="590" y="514.2" class="map-node__tag-text" text-anchor="end">SETTINGS</text><text x="434" y="516" class="map-node__title">config.py</text><text x="434" y="534" class="map-node__sub">Settings · api/.env</text><text x="434" y="558" class="map-node__line">keys · budgets</text><text x="434" y="575" class="map-node__line">rate limits</text></g><g class="map-node"><rect class="map-node__box map-node__box--api" x="640" y="270" width="440" height="110" rx="10"/><rect class="map-node__tag-box" y="281" height="19" rx="9.5" x="1028.4928245544434" width="40.50717544555664"/><text x="1060" y="294.2" class="map-node__tag-text" text-anchor="end">RAG</text><text x="654" y="296" class="map-node__title">answer()</text><text x="654" y="314" class="map-node__sub">api/app/answer/</text><text x="654" y="338" class="map-node__line">guardrails → search → rerank → prompt</text><text x="654" y="355" class="map-node__line">stream → citations · agent mode</text></g><g class="map-node"><rect class="map-node__box map-node__box--api" x="640" y="450" width="190" height="120" rx="10"/><text x="654" y="476" class="map-node__title">Hybrid search</text><text x="654" y="494" class="map-node__sub">api/app/search/</text><text x="654" y="518" class="map-node__line">vector: top 30</text><text x="654" y="535" class="map-node__line">keyword: top 30</text><text x="654" y="552" class="map-node__line">merge: RRF → 20</text></g><g class="map-node"><rect class="map-node__box map-node__box--api" x="870" y="450" width="210" height="120" rx="10"/><rect class="map-node__tag-box" y="461" height="19" rx="9.5" x="1007.4725494384766" width="61.52745056152344"/><text x="1060" y="474.2" class="map-node__tag-text" text-anchor="end">RERANK</text><text x="884" y="476" class="map-node__title">Rerank</text><text x="884" y="494" class="map-node__sub">api/app/search/rerank.py</text><text x="884" y="518" class="map-node__line">best 5 chunks</text><text x="884" y="535" class="map-node__line">weak? → I don't know</text></g><g class="map-node"><rect class="map-node__box map-node__box--guard" x="870" y="610" width="210" height="92" rx="10"/><rect class="map-node__tag-box" y="621" height="19" rx="9.5" x="1007.635498046875" width="61.364501953125"/><text x="1060" y="634.2" class="map-node__tag-text" text-anchor="end">BUDGET</text><text x="884" y="636" class="map-node__title">Voyage guard</text><text x="884" y="654" class="map-node__sub">app/voyage.py</text><text x="884" y="678" class="map-node__line">200M free tokens cap</text><text x="884" y="695" class="map-node__line">paced to rate limits</text></g><g class="map-node"><rect class="map-node__box map-node__box--guard" x="1160" y="270" width="260" height="110" rx="10"/><rect class="map-node__tag-box" y="281" height="19" rx="9.5" x="1306.878158569336" width="102.12184143066406"/><text x="1400" y="294.2" class="map-node__tag-text" text-anchor="end">CLAUDE CLIENT</text><text x="1174" y="296" class="map-node__title">Claude guard</text><text x="1174" y="314" class="map-node__sub">app/claude.py · budget</text><text x="1174" y="338" class="map-node__line">monthly budget · stream</text><text x="1174" y="355" class="map-node__line">cache · every call logged</text></g><g class="map-node"><rect class="map-node__box map-node__box--ext" x="1160" y="470" width="260" height="80" rx="10"/><rect class="map-node__tag-box" y="481" height="19" rx="9.5" x="1342.6044807434082" width="66.3955192565918"/><text x="1400" y="494.2" class="map-node__tag-text" text-anchor="end">TRACING</text><text x="1174" y="496" class="map-node__title">Langfuse</text><text x="1174" y="514" class="map-node__sub">tracing</text><text x="1174" y="538" class="map-node__line">search + answer, step by step</text></g><g class="map-node"><rect class="map-node__box map-node__box--docker" x="640" y="770" width="190" height="105" rx="10"/><rect class="map-node__tag-box" y="781" height="19" rx="9.5" x="757.1466522216797" width="61.85334777832031"/><text x="810" y="794.2" class="map-node__tag-text" text-anchor="end">DOCKER</text><text x="654" y="796" class="map-node__title">Postgres 17</text><text x="654" y="814" class="map-node__sub">pgvector · :5433</text><text x="654" y="838" class="map-node__line">chunks: text + vector</text><text x="654" y="855" class="map-node__line">answers · call logs</text></g><g class="map-node"><rect class="map-node__box map-node__box--ext" x="870" y="770" width="210" height="100" rx="10"/><rect class="map-node__tag-box" y="781" height="19" rx="9.5" x="979.0177764892578" width="89.98222351074219"/><text x="1060" y="794.2" class="map-node__tag-text" text-anchor="end">EMBEDDINGS</text><text x="884" y="796" class="map-node__title">Voyage AI</text><text x="884" y="814" class="map-node__sub">api.voyageai.com</text><text x="884" y="838" class="map-node__line">voyage-4 · reranker</text></g><g class="map-node"><rect class="map-node__box map-node__box--ext" x="1160" y="770" width="260" height="90" rx="10"/><rect class="map-node__tag-box" y="781" height="19" rx="9.5" x="1369.2668266296387" width="39.73317337036133"/><text x="1400" y="794.2" class="map-node__tag-text" text-anchor="end">LLM</text><text x="1174" y="796" class="map-node__title">Claude API</text><text x="1174" y="814" class="map-node__sub">api.anthropic.com</text><text x="1174" y="838" class="map-node__line">answers · tool calls · judge</text></g><g class="map-node"><rect class="map-node__box map-node__box--site" x="40" y="960" width="180" height="90" rx="10"/><text x="54" y="986" class="map-node__title">Umbraco docs</text><text x="54" y="1004" class="map-node__sub">GitHub · MIT</text><text x="54" y="1028" class="map-node__line">CMS 17 · Markdown</text></g><g class="map-node"><rect class="map-node__box map-node__box--api" x="250" y="960" width="150" height="90" rx="10"/><text x="264" y="986" class="map-node__title">download.py</text><text x="264" y="1004" class="map-node__sub">pinned commit</text><text x="264" y="1028" class="map-node__line">changed only</text></g><g class="map-node"><rect class="map-node__box map-node__box--api" x="420" y="960" width="190" height="90" rx="10"/><rect class="map-node__tag-box" y="971" height="19" rx="9.5" x="541.8925094604492" width="57.10749053955078"/><text x="590" y="984.2" class="map-node__tag-text" text-anchor="end">INGEST</text><text x="434" y="986" class="map-node__title">parse.py</text><text x="434" y="1004" class="map-node__sub">Markdown → sections</text><text x="434" y="1028" class="map-node__line">3,747 sections</text></g><g class="map-node"><rect class="map-node__box map-node__box--api" x="640" y="960" width="190" height="90" rx="10"/><rect class="map-node__tag-box" y="971" height="19" rx="9.5" x="761.8925094604492" width="57.10749053955078"/><text x="810" y="984.2" class="map-node__tag-text" text-anchor="end">INGEST</text><text x="654" y="986" class="map-node__title">chunk.py</text><text x="654" y="1004" class="map-node__sub">max 400 tokens</text><text x="654" y="1028" class="map-node__line">4,280 chunks · overlap</text></g><g class="map-node"><rect class="map-node__box map-node__box--api" x="870" y="960" width="210" height="90" rx="10"/><rect class="map-node__tag-box" y="971" height="19" rx="9.5" x="1011.8925094604492" width="57.10749053955078"/><text x="1060" y="984.2" class="map-node__tag-text" text-anchor="end">INGEST</text><text x="884" y="986" class="map-node__title">embed.py</text><text x="884" y="1004" class="map-node__sub">only new or changed</text><text x="884" y="1028" class="map-node__line">small batches · resumable</text></g></g><g/><rect class="map-node__box map-node__box--you" x="24" y="1112" width="20" height="12" rx="3"/><text class="legend-text" x="52" y="1123">you</text><rect class="map-node__box map-node__box--web" x="104.17350196838379" y="1112" width="20" height="12" rx="3"/><text class="legend-text" x="132.1735019683838" y="1123">web app</text><rect class="map-node__box map-node__box--api" x="218.83084678649902" y="1112" width="20" height="12" rx="3"/><text class="legend-text" x="246.83084678649902" y="1123">API</text><rect class="map-node__box map-node__box--guard" x="296.3768138885498" y="1112" width="20" height="12" rx="3"/><text class="legend-text" x="324.3768138885498" y="1123">guards</text><rect class="map-node__box map-node__box--config" x="398.7723331451416" y="1112" width="20" height="12" rx="3"/><text class="legend-text" x="426.7723331451416" y="1123">settings</text><rect class="map-node__box map-node__box--test" x="507.909818649292" y="1112" width="20" height="12" rx="3"/><text class="legend-text" x="535.909818649292" y="1123">evals</text><rect class="map-node__box map-node__box--docker" x="596.7399272918701" y="1112" width="20" height="12" rx="3"/><text class="legend-text" x="624.7399272918701" y="1123">Docker</text><rect class="map-node__box map-node__box--site" x="700.6019763946533" y="1112" width="20" height="12" rx="3"/><text class="legend-text" x="728.6019763946533" y="1123">docs source</text><rect class="map-node__box map-node__box--ext" x="838.4793949127197" y="1112" width="20" height="12" rx="3"/><text class="legend-text" x="866.4793949127197" y="1123">online service</text></svg>

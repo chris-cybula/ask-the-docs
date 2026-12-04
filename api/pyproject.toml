@@ -1,0 +1,94 @@
+# API tool settings
+# pytest (with the database marker), Ruff (lint + format) and mypy (strict; relaxed for tests).
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--strict-markers"
+markers = [
+    "database: needs the Postgres test database (docker compose up -d --wait db)",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",
+    "F",
+    "I",
+    "N",
+    "UP",
+    "B",
+    "ASYNC",
+    "C4",
+    "SIM",
+    "PT",
+    "S",
+    "RUF",
+    "BLE",
+    "ERA",
+    "ARG",
+    "T20",
+    "C90",
+    "DTZ",
+    "FAST",
+]
+ignore = [
+    "E501",
+    "RUF001", "RUF002", "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"app/config.py" = ["ARG003"]
+"ingest/download.py" = ["T20"]
+"ingest/parse.py" = ["T20"]
+"ingest/chunk.py" = ["T20"]
+"ingest/embed.py" = ["T20"]
+# The eval runner prints its progress and report, and asks git for the commit it ran on
+"evals/run.py" = ["T20", "S603", "S607"]
+# The grading sheet prints where it wrote the page, and picks its sample with a seeded (not secure) random generator
+"evals/grade_sheet.py" = ["T20", "S311"]
+# The baseline command prints where it saved the baseline
+"evals/baseline.py" = ["T20"]
+# The rescore command prints where it saved the rescored run and the new scores
+"evals/rescore.py" = ["T20"]
+# The compare command prints the experiments table it saves
+"evals/compare.py" = ["T20"]
+# The LangChain eval prints its progress and report
+"experiments/langchain_eval.py" = ["T20"]
+# Tracing must never break an answer, so it catches every error a Langfuse call raises
+"app/tracing/tracer.py" = ["BLE001"]
+"tests/**" = ["S101", "S105", "S106", "ARG"]
+"migrations/**" = ["E501", "I", "UP", "ERA"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["app", "ingest", "evals", "experiments", "tests"]
+plugins = ["pydantic.mypy"]
+explicit_package_bases = true
+
+# LangChain and the Voyage SDK are only installed in .venv-langchain (skipped as missing in the app's venv), and the older
+# pgvector there has no type information
+[[tool.mypy.overrides]]
+module = ["langchain_classic.*", "langchain_community.*", "langchain_core.*", "langchain_postgres.*", "langchain_voyageai.*", "voyageai.*", "pgvector.*"]
+ignore_missing_imports = true
+
+# The LangChain experiment and its tests subclass LangChain's classes, which are unknown (Any) in the app's venv
+[[tool.mypy.overrides]]
+module = ["experiments.*", "tests.test_langchain_search"]
+disallow_subclassing_any = false
+disallow_untyped_calls = false
+warn_return_any = false
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+warn_return_any = false

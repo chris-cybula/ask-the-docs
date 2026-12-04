@@ -1,0 +1,232 @@
+# CI
+# Every pull request: Ruff, mypy and the tests on Postgres with pgvector, the web checks and a production build, and the
+# free retrieval eval: the docs are loaded as text only (no embeddings) and the 50 eval questions run through keyword
+# search without the reranker, scored on hit rate and MRR (Mean Reciprocal Rank) against the expected pages. Free: no AI
+# key, no AI call; the tests block every real AI request.
+# Paid AI eval: runs once, only when the run-ai-evals label is added (later pushes don't rerun it); adding a label runs
+# nothing else, and its run is never cancelled by a push. 16 fixed questions go through keyword search over the same
+# text-only chunks, Voyage's reranker, Claude Haiku's answer and the Sonnet judge, with the app's own budget guards capped
+# at $0.50 of Claude (estimate about $0.11) and 300,000 free Voyage tokens a run; Voyage's free-tier pace (about one
+# rerank a minute) makes it take about 20 minutes. Keys come from the ANTHROPIC_API_KEY and VOYAGE_API_KEY repo secrets.
+# Both evals upload their run as an artifact and fail when a score ends below its floor. The docs are cached per version
+# of the ingest code, so they are downloaded, parsed and chunked only when it changes.
+
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}${{ github.event.action == 'labeled' && format('-{0}', github.event.label.name) || '' }}
+  cancel-in-progress: true
+
+jobs:
+  api:
+    name: API checks and tests
+    if: github.event.action != 'labeled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: api
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            api/requirements.txt
+            api/requirements-dev.txt
+
+      - name: Install packages
+        run: pip install -r requirements-dev.txt
+
+      - name: Ruff lint
+        run: ruff check .
+
+      - name: Ruff format check
+        run: ruff format --check .
+
+      - name: mypy
+        run: mypy
+
+      - name: Start Postgres with pgvector
+        working-directory: .
+        run: docker compose up -d --wait db
+
+      - name: Create the tables
+        run: alembic upgrade head
+
+      - name: Run the tests
+        run: python -m pytest -q
+
+  web:
+    name: Web checks and build
+    if: github.event.action != 'labeled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install packages
+        run: npm ci
+
+      - name: ESLint, Stylelint, tsc and Prettier
+        run: npm run check
+
+      - name: Production build
+        run: npm run build
+
+  eval:
+    name: Free retrieval eval
+    if: github.event.action != 'labeled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: api
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            api/requirements.txt
+            api/requirements-dev.txt
+
+      - name: Install packages
+        run: pip install -r requirements-dev.txt
+
+      - name: Restore the docs from the cache
+        id: docs
+        uses: actions/cache@v4
+        with:
+          path: api/data/umbraco-docs
+          key: umbraco-docs-${{ hashFiles('api/ingest/source.py', 'api/ingest/download.py', 'api/ingest/parse.py', 'api/ingest/chunk.py') }}
+
+      - name: Download, parse and chunk the pinned docs
+        if: steps.docs.outputs.cache-hit != 'true'
+        run: |
+          python -m ingest.download
+          python -m ingest.parse
+          python -m ingest.chunk
+
+      - name: Start Postgres with pgvector
+        working-directory: .
+        run: docker compose up -d --wait db
+
+      - name: Create the tables
+        run: alembic upgrade head
+
+      - name: Load the chunks as text only
+        run: python -m ingest.embed --text-only
+
+      - name: Run the free eval
+        run: >-
+          python -m evals.run --search keyword --no-rerank --runs-dir ci-runs
+          --min hit_rate_at_5=0.7 --min mrr_at_5=0.5 --min hit_rate_at_20=0.8
+
+      - name: Upload the eval results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: api/ci-runs/*.json
+          if-no-files-found: ignore
+
+  ai-eval:
+    name: AI eval
+    if: github.event.action == 'labeled' && github.event.label.name == 'run-ai-evals'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: api
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            api/requirements.txt
+            api/requirements-dev.txt
+
+      - name: Install packages
+        run: pip install -r requirements-dev.txt
+
+      - name: Restore the docs from the cache
+        id: docs
+        uses: actions/cache@v4
+        with:
+          path: api/data/umbraco-docs
+          key: umbraco-docs-${{ hashFiles('api/ingest/source.py', 'api/ingest/download.py', 'api/ingest/parse.py', 'api/ingest/chunk.py') }}
+
+      - name: Download, parse and chunk the pinned docs
+        if: steps.docs.outputs.cache-hit != 'true'
+        run: |
+          python -m ingest.download
+          python -m ingest.parse
+          python -m ingest.chunk
+
+      - name: Start Postgres with pgvector
+        working-directory: .
+        run: docker compose up -d --wait db
+
+      - name: Create the tables
+        run: alembic upgrade head
+
+      - name: Load the chunks as text only
+        run: python -m ingest.embed --text-only
+
+      - name: Run the AI eval
+        run: >-
+          python -m evals.run --mode full --search keyword --yes --runs-dir ci-runs
+          --only q01,q04,q08,q12,q15,q18,q21,q24,q28,q31,q33,q38,q42,q45,q46,q50
+          --min hit_rate_at_5=0.7 --min correct=0.5
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          VOYAGE_API_KEY: ${{ secrets.VOYAGE_API_KEY }}
+          CLAUDE_MONTHLY_BUDGET_USD: "0.50"
+          VOYAGE_TOKEN_BUDGET: "300000"
+          VOYAGE_REQUESTS_PER_MINUTE: "3"
+          VOYAGE_TOKENS_PER_MINUTE: "10000"
+
+      - name: Upload the AI eval results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-eval-results
+          path: api/ci-runs/*.json
+          if-no-files-found: ignore

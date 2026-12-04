@@ -1,0 +1,27 @@
+# Local services
+# Postgres 17 with pgvector on :5433 (docs/docs login), reachable from this computer only.
+# On first start it also creates the ask_the_docs_test database the tests use.
+
+name: ask-the-docs
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: docs
+      POSTGRES_PASSWORD: docs
+      POSTGRES_DB: ask_the_docs
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docs -d ask_the_docs"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  db-data:

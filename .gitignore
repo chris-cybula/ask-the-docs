@@ -1,0 +1,29 @@
+# Git ignore
+# Secrets (.env), downloaded docs (api/data), CI eval runs (api/ci-runs), virtual env, caches, local demo videos and editor files. .env.example stays tracked.
+
+.env
+.env.*
+!.env.example
+
+api/data/
+api/ci-runs/
+
+videos/
+
+.venv/
+.venv-langchain/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+node_modules/
+
+.vscode/
+.idea/
+
+.DS_Store
+Thumbs.db

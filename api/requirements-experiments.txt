@@ -1,0 +1,15 @@
+# Experiment packages (LangChain search)
+# Installed into a separate venv after requirements-dev.txt, because langchain-postgres needs pgvector below 0.4 and the
+# app pins 0.5.1. The app's own code still works with pgvector 0.3.6 for the experiment. Pinned versions.
+#   python -m venv .venv-langchain
+#   .venv-langchain\Scripts\python.exe -m pip install -r requirements-dev.txt
+#   .venv-langchain\Scripts\python.exe -m pip install -r requirements-experiments.txt
+
+langchain-core==1.8.5
+langchain-classic==1.1.0
+langchain-community==0.4.2
+langchain-postgres==0.0.19
+langchain-voyageai==0.4.1
+voyageai==0.6.0
+rank-bm25==0.2.2
+pgvector==0.3.6
